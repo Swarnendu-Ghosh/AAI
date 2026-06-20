@@ -1,0 +1,399 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AeroMetric Insight | Critical Alerts</title>
+<!-- Fonts and Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Shared Components Styles & Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "primary": "#004cb5",
+                "on-surface-variant": "#424654",
+                "error": "#ba1a1a",
+                "surface-dim": "#cbdbf5",
+                "primary-fixed-dim": "#b1c5ff",
+                "secondary-fixed": "#87fb9c",
+                "background": "#f8f9ff",
+                "surface-container-lowest": "#ffffff",
+                "surface-container": "#e5eeff",
+                "on-secondary-fixed": "#002109",
+                "on-primary": "#ffffff",
+                "surface-bright": "#f8f9ff",
+                "secondary-container": "#87fb9c",
+                "inverse-on-surface": "#eaf1ff",
+                "tertiary": "#a70031",
+                "surface-variant": "#d3e4fe",
+                "surface-container-high": "#dce9ff",
+                "tertiary-fixed": "#ffdadb",
+                "primary-fixed": "#dae2ff",
+                "secondary": "#006e2e",
+                "on-surface": "#0b1c30",
+                "primary-container": "#0062e6",
+                "on-error-container": "#93000a",
+                "surface-container-low": "#eff4ff",
+                "on-tertiary-fixed-variant": "#92002a",
+                "outline-variant": "#c2c6d7",
+                "inverse-surface": "#213145",
+                "on-tertiary-fixed": "#40000d",
+                "on-tertiary-container": "#ffe5e6",
+                "surface-tint": "#0057ce",
+                "outline": "#727786",
+                "on-error": "#ffffff",
+                "error-container": "#ffdad6",
+                "tertiary-container": "#cd1f45",
+                "inverse-primary": "#b1c5ff",
+                "on-secondary-fixed-variant": "#005321",
+                "on-primary-fixed-variant": "#00419e",
+                "on-tertiary": "#ffffff",
+                "tertiary-fixed-dim": "#ffb2b7",
+                "on-primary-fixed": "#001946",
+                "surface-container-highest": "#d3e4fe",
+                "on-secondary-container": "#007432",
+                "on-background": "#0b1c30",
+                "secondary-fixed-dim": "#6add83",
+                "on-secondary": "#ffffff",
+                "on-primary-container": "#e6ebff",
+                "surface": "#f8f9ff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "margin-page": "32px",
+                "card-padding": "24px",
+                "gutter": "24px",
+                "stack-md": "16px",
+                "stack-lg": "32px",
+                "container-max": "1440px",
+                "stack-sm": "8px"
+            },
+            "fontFamily": {
+                "label-md": ["Inter"],
+                "headline-lg-mobile": ["Plus Jakarta Sans"],
+                "headline-md": ["Plus Jakarta Sans"],
+                "body-sm": ["Plus Jakarta Sans"],
+                "title-lg": ["Plus Jakarta Sans"],
+                "body-md": ["Plus Jakarta Sans"],
+                "display-lg": ["Plus Jakarta Sans"],
+                "headline-lg": ["Plus Jakarta Sans"],
+                "data-num-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                "data-num-lg": ["36px", {"lineHeight": "1", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            background-color: #f8f9ff;
+            -webkit-font-smoothing: antialiased;
+        }
+        .bento-card {
+            background: #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .bento-card:active {
+            transform: scale(0.98);
+        }
+        .pulse-red {
+            animation: pulse-red 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-red {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .7; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md text-on-background bg-background flex min-h-screen"><aside class="w-64 bg-surface-container-low border-r border-outline-variant flex flex-col sticky top-0 h-screen">
+<div class="p-6 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary">flight_takeoff</span>
+</div>
+<span class="font-headline-md text-primary font-bold">AeroMetric</span>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">domain</span>
+<span class="font-medium">Terminals</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary text-on-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">warning</span>
+<span class="font-medium">Incidents</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-medium">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-outline-variant">
+<div class="flex items-center gap-3 p-2">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">account_circle</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-body-sm font-bold truncate">Admin User</p>
+<p class="text-label-md text-outline truncate">Operations Lead</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<div class="flex-1 flex flex-col min-w-0">
+<header class="h-16 border-b border-outline-variant bg-surface flex items-center justify-between px-8 sticky top-0 z-50">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full py-2 pl-10 pr-4 focus:outline-none focus:border-primary text-body-sm" placeholder="Search incidents, terminals, or logs..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container rounded-full relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 hover:bg-surface-container rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant">help</span>
+</button>
+</div>
+</header>
+<main class="p-8 space-y-8 overflow-y-auto">
+<!-- Hero Section: Expanded for Desktop -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 relative overflow-hidden bento-card rounded-xl border border-error/20 p-8 shadow-md">
+<div class="absolute -top-12 -right-12 w-48 h-48 bg-error/5 rounded-full pulse-red"></div>
+<div class="flex justify-between items-start mb-6">
+<div class="space-y-1">
+<span class="bg-error text-on-error font-label-md text-label-md px-3 py-1 rounded-full inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">error</span>
+              CRITICAL INCIDENT
+            </span>
+<h2 class="text-headline-md font-bold mt-2">Terminal 4: Main Conveyor Jam</h2>
+<p class="text-on-surface-variant">Incident ID: INC-88210 • Location: T4 Baggage Handling System</p>
+</div>
+<div class="text-right">
+<p class="font-label-md text-label-md text-outline uppercase tracking-wider">Time Elapsed</p>
+<p class="font-data-num-lg text-headline-md text-error tabular-nums" id="timer">00:23:51</p>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-4 mb-8">
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant/30">
+<p class="text-label-md text-on-surface-variant">Load Level</p>
+<p class="text-headline-md text-tertiary font-bold">142%</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant/30">
+<p class="text-label-md text-on-surface-variant">Motor Temp</p>
+<p class="text-headline-md text-tertiary font-bold">42°C</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant/30">
+<p class="text-label-md text-on-surface-variant">Belt Speed</p>
+<p class="text-headline-md text-on-background font-bold">0.0 m/s</p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant/30">
+<p class="text-label-md text-on-surface-variant">Queue Depth</p>
+<p class="text-headline-md text-on-background font-bold">84 units</p>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-3 bg-primary text-on-primary rounded-lg font-title-lg flex items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">person_add</span>
+            Assign Lead Technician
+          </button>
+<button class="px-6 py-3 bg-surface-container text-primary rounded-lg font-title-lg flex items-center gap-2 border border-primary/10 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">analytics</span>
+            View Full Diagnostics
+          </button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 p-6 flex flex-col">
+<h3 class="font-title-lg mb-4">Incident Timeline</h3>
+<div class="flex-1 space-y-4">
+<div class="flex gap-3">
+<div class="w-2 h-2 rounded-full bg-error mt-2"></div>
+<div>
+<p class="text-body-sm font-bold">System Shutdown Triggered</p>
+<p class="text-label-md text-outline">08:42 AM</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="w-2 h-2 rounded-full bg-tertiary mt-2"></div>
+<div>
+<p class="text-body-sm font-bold">Load Threshold Exceeded (120%)</p>
+<p class="text-label-md text-outline">08:40 AM</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="w-2 h-2 rounded-full bg-outline mt-2"></div>
+<div>
+<p class="text-body-sm">Normal Operation</p>
+<p class="text-label-md text-outline">08:35 AM</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Active High Priority: Data Grid -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="text-headline-md font-bold">Active High Priority Incidents</h3>
+<button class="text-primary font-medium flex items-center gap-1 hover:underline">
+          View All Incidents <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="p-4 font-label-md text-outline uppercase">Incident</th>
+<th class="p-4 font-label-md text-outline uppercase">Location</th>
+<th class="p-4 font-label-md text-outline uppercase">Status</th>
+<th class="p-4 font-label-md text-outline uppercase">Assigned</th>
+<th class="p-4 font-label-md text-outline uppercase text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error">warning</span>
+<div>
+<p class="font-bold">Fire Suppression Offline</p>
+<p class="text-label-md text-outline">INC-88219</p>
+</div>
+</div>
+</td>
+<td class="p-4 text-body-sm">Sector B-12</td>
+<td class="p-4">
+<span class="px-2 py-1 bg-error-container text-on-error-container rounded text-[12px] font-bold">CRITICAL</span>
+</td>
+<td class="p-4 text-body-sm text-outline">Unassigned</td>
+<td class="p-4 text-right">
+<button class="bg-error text-on-error px-4 py-2 rounded-lg text-label-md font-bold uppercase hover:opacity-90">Trigger Protocol</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">ac_unit</span>
+<div>
+<p class="font-bold">HVAC Compressor Failure</p>
+<p class="text-label-md text-outline">INC-88242</p>
+</div>
+</div>
+</td>
+<td class="p-4 text-body-sm">North Concourse</td>
+<td class="p-4">
+<span class="px-2 py-1 bg-tertiary-container text-on-tertiary-container rounded text-[12px] font-bold">HIGH</span>
+</td>
+<td class="p-4 text-body-sm">M. Rodriguez</td>
+<td class="p-4 text-right">
+<button class="bg-surface-container text-primary px-4 py-2 rounded-lg text-label-md font-bold uppercase border border-primary/10 hover:bg-surface-container-high">View Map</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Recent Logs: Enhanced Metadata -->
+<section class="space-y-4">
+<h3 class="text-headline-md font-bold">System Activity Logs</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex items-center gap-4 bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/50 shadow-sm">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="font-bold">Security Door Fault Resolved</p>
+<span class="text-label-md text-outline">08:45 AM</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Fixed by J. Miller • Gate D-22 • Duration: 14m</p>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/50 shadow-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">history</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="font-bold">Elevator 43 Maintenance</p>
+<span class="text-label-md text-outline">08:30 AM</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Automated Trigger • Routine Inspection • Scheduled</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- BottomNavBar -->
+<script>
+        // Simple timer logic for the critical alert
+        let seconds = 1211; // Starting at 20:11
+        const timerElement = document.getElementById('timer');
+
+        setInterval(() => {
+            seconds++;
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            const s = seconds % 60;
+            
+            const display = [
+                h.toString().padStart(2, '0'),
+                m.toString().padStart(2, '0'),
+                s.toString().padStart(2, '0')
+            ].join(':');
+            
+            timerElement.textContent = display;
+        }, 1000);
+
+        // Subtle micro-interaction: Shaking effect on the critical card every 10 seconds
+        setInterval(() => {
+            const card = document.querySelector('.border-error\\/20');
+            card.classList.add('animate-bounce');
+            setTimeout(() => card.classList.remove('animate-bounce'), 1000);
+        }, 10000);
+    </script>
+</body></html>
