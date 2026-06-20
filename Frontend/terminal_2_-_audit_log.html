@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SkyHub Admin | Audit Log Terminal 2</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#bccbb9",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-primary-fixed-variant": "#005321",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#004395",
+                        "on-secondary-container": "#5c647a",
+                        "surface-dim": "#d8dadc",
+                        "surface-bright": "#f7f9fb",
+                        "on-surface-variant": "#3d4a3d",
+                        "inverse-primary": "#4ae176",
+                        "primary-container": "#22c55e",
+                        "outline": "#6d7b6c",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#dae2fd",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "tertiary-fixed": "#d8e2ff",
+                        "secondary-container": "#dae2fd",
+                        "on-tertiary-container": "#003d88",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#004b1e",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-primary-fixed": "#002109",
+                        "inverse-surface": "#2d3133",
+                        "surface-tint": "#006e2f",
+                        "on-secondary": "#ffffff",
+                        "primary": "#006e2f",
+                        "on-surface": "#191c1e",
+                        "secondary": "#565e74",
+                        "surface-container-low": "#f2f4f6",
+                        "primary-fixed": "#6bff8f",
+                        "on-tertiary-fixed": "#001a42",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#adc6ff",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-container": "#eceef0",
+                        "surface": "#f7f9fb",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary-fixed": "#131b2e",
+                        "tertiary-container": "#82abff",
+                        "tertiary": "#005ac2",
+                        "background": "#f7f9fb",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "xs": "8px",
+                        "sm": "12px",
+                        "sidebar-width": "260px",
+                        "md": "16px",
+                        "container-gap": "20px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Hanken Grotesk"],
+                        "caption": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "metric-xl": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                        "caption": ["11px", {"lineHeight": "14px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "metric-xl": ["36px", {"lineHeight": "44px", "fontWeight": "700"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Hanken Grotesk', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #bccbb9; border-radius: 10px; }
+        .aero-blur { backdrop-filter: blur(8px); background: rgba(255, 255, 255, 0.7); }
+    </style>
+</head>
+<body class="bg-background text-on-surface select-none">
+<!-- SIDE NAVIGATION -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-lowest border-r border-outline-variant flex flex-col gap-xs p-md shadow-sm z-50">
+<div class="mb-lg px-xs">
+<h1 class="font-headline-lg text-headline-lg text-primary">SkyHub Admin</h1>
+<p class="font-body-md text-body-md text-secondary">Terminal 3 Ops</p>
+</div>
+<nav class="flex flex-col gap-base">
+<a class="flex items-center gap-sm px-md py-sm font-body-md text-body-md text-secondary hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-sm px-md py-sm font-body-md text-body-md text-secondary hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">map</span> Floor Heatmap
+            </a>
+<a class="flex items-center gap-sm px-md py-sm font-body-md text-body-md text-secondary hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">wc</span> Washrooms
+            </a>
+<a class="flex items-center gap-sm px-md py-sm font-body-md text-body-md text-secondary hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span> Live WHI
+            </a>
+<a class="flex items-center gap-sm px-md py-sm font-body-md text-body-md text-secondary hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">report_problem</span> Incidents
+            </a>
+<a class="flex items-center gap-sm px-md py-sm font-body-md text-body-md text-secondary hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">sensors</span> Device Status
+            </a>
+<a class="flex items-center gap-sm px-md py-sm font-body-md text-body-md text-secondary hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">assessment</span> Reports
+            </a>
+<a class="flex items-center gap-sm px-md py-sm font-body-md text-body-md bg-primary-container/15 text-primary rounded-full cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">history</span> Audit Log
+            </a>
+<div class="my-xs border-t border-outline-variant/30"></div>
+<a class="flex items-center gap-sm px-md py-sm font-body-md text-body-md text-secondary hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">person</span> Profile
+            </a>
+<a class="flex items-center gap-sm px-md py-sm font-body-md text-body-md text-secondary hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+</nav>
+<div class="mt-auto p-xs bg-surface-container-low rounded-xl flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold overflow-hidden">
+<img alt="Airport Admin Profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a middle-aged airport operations manager wearing a smart navy blue blazer and a crisp white shirt. The background is a softly blurred terminal interior with clean lines and high-key natural lighting. The overall mood is authoritative, calm, and professional, perfectly suited for a corporate administrative dashboard interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAq0xd9tU9wzeAhSI8xTmKgC6_JfArPuAxVcy0lmd2Z5ZO0PDlgE1LjjzU29fCAupw8OMg02JO0jj7-Y9EbY8QBo4fuZjZMZ-qWwHu3bp_gECMmpLUjCn7djq0SWw_oWFduZgnE4UmGSDLcadcRYpn_Z8oV3qLyNSBes3nCxLbkQxi2kUM_reeNdHdZMxnIhn6mVBVoPx9GMI0SqflbwQLXaWrNNUqUg3KCCfiQ1gC5WX78Awi2pmiLsS3H0kiZ7hRyvkOIF7ypW6o"/>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">Alex Mercer</p>
+<p class="font-caption text-caption text-secondary">Level 4 Admin</p>
+</div>
+</div>
+</aside>
+<!-- TOP NAVIGATION -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 bg-surface-bright border-b border-outline-variant flex items-center justify-between px-lg z-40">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary">security_update_good</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Airport Terminal Control</h2>
+<div class="ml-lg bg-surface-container-high px-sm py-1 rounded-full flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></div>
+<span class="font-label-sm text-label-sm text-primary">SYSTEM LIVE: T2</span>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative">
+<input class="bg-surface-container-low border-none rounded-full px-lg py-xs w-64 font-body-md text-body-md focus:ring-2 focus:ring-primary/20 placeholder:text-outline" placeholder="Global system search..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary">search</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all cursor-pointer">schedule</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all cursor-pointer">info</span>
+</div>
+</div>
+</header>
+<!-- MAIN CONTENT -->
+<main class="ml-[260px] mt-16 p-lg min-h-[calc(100vh-64px)]">
+<!-- Header & KPI Row -->
+<section class="flex flex-col gap-lg mb-lg">
+<div class="flex justify-between items-end">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Audit Log</h3>
+<p class="font-body-md text-body-md text-secondary">Terminal 2 Central Management System • Historical Records</p>
+</div>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-body-md flex items-center gap-xs hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]">download</span> Export Report
+                </button>
+</div>
+<div class="grid grid-cols-4 gap-md">
+<div class="bg-surface-container-lowest p-md border border-outline-variant/30 flex flex-col gap-xs">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Total Events (24h)</span>
+<div class="flex items-end justify-between">
+<span class="font-metric-xl text-metric-xl text-on-surface">12,482</span>
+<span class="text-primary font-label-sm flex items-center"><span class="material-symbols-outlined text-[16px]">trending_up</span> 4.2%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md border border-outline-variant/30 flex flex-col gap-xs">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Security Flags</span>
+<div class="flex items-end justify-between">
+<span class="font-metric-xl text-metric-xl text-error">12</span>
+<span class="text-error font-label-sm flex items-center"><span class="material-symbols-outlined text-[16px]">warning</span> Action Required</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md border border-outline-variant/30 flex flex-col gap-xs">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">System Sync Rate</span>
+<div class="flex items-end justify-between">
+<span class="font-metric-xl text-metric-xl text-on-surface">99.98%</span>
+<div class="h-1.5 w-16 bg-surface-container-high rounded-full overflow-hidden mb-2">
+<div class="h-full bg-primary w-[99%]"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md border border-outline-variant/30 flex flex-col gap-xs">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Active Controllers</span>
+<div class="flex items-end justify-between">
+<span class="font-metric-xl text-metric-xl text-on-surface">48</span>
+<span class="font-label-sm text-secondary">8 standby</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Filters Section -->
+<section class="bg-surface-container-lowest border border-outline-variant/30 p-md mb-lg flex items-center justify-between">
+<div class="flex items-center gap-lg">
+<div class="flex bg-surface-container-low p-1 rounded-lg">
+<button class="px-md py-1.5 text-body-md font-body-md text-primary bg-surface-container-lowest shadow-sm rounded-md transition-all">Last 24h</button>
+<button class="px-md py-1.5 text-body-md font-body-md text-secondary hover:text-on-surface transition-all">7 Days</button>
+<button class="px-md py-1.5 text-body-md font-body-md text-secondary hover:text-on-surface transition-all">Custom Range</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<div class="flex items-center gap-sm">
+<span class="font-label-sm text-label-sm text-secondary">FILTER BY TYPE:</span>
+<select class="bg-transparent border-none text-body-md font-body-md text-on-surface focus:ring-0 cursor-pointer">
+<option>All Activities</option>
+<option>User Login</option>
+<option>Sensor Config</option>
+<option>Status Update</option>
+<option>Hardware Alert</option>
+</select>
+</div>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-[20px]">filter_list</span>
+<input class="pl-10 pr-md py-1.5 bg-surface-container-low border-none rounded-lg text-body-md w-72 focus:ring-1 focus:ring-primary" placeholder="Filter by Unit ID or Keyword..." type="text"/>
+</div>
+</section>
+<!-- Audit Table -->
+<section class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden shadow-sm">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant/30">
+<tr>
+<th class="px-lg py-md font-label-sm text-label-sm text-secondary">TIMESTAMP</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-secondary">USER / SYSTEM</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-secondary">ACTION TYPE</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-secondary">UNIT ID</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-secondary">DETAILS</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-secondary text-right">STATUS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors cursor-pointer group">
+<td class="px-lg py-md font-body-md text-body-md whitespace-nowrap">2024-10-24 14:22:05</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px] text-secondary">person_check</span>
+<span class="font-body-md text-body-md text-on-surface">j.doe_admin</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-xs py-0.5 bg-secondary-container text-on-secondary-fixed-variant rounded font-label-sm text-[10px] uppercase tracking-tighter">Sensor Config</span>
+</td>
+<td class="px-lg py-md font-body-md text-body-md font-mono text-secondary">T2-GATE-A14-S3</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface">Threshold adjusted: 3500ms -&gt; 5000ms response.</td>
+<td class="px-lg py-md text-right">
+<div class="inline-flex items-center gap-xs px-sm py-0.5 bg-primary/10 text-primary rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-sm text-[11px] font-bold">SUCCESS</span>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors cursor-pointer group">
+<td class="px-lg py-md font-body-md text-body-md whitespace-nowrap">2024-10-24 14:18:12</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">robot_2</span>
+<span class="font-body-md text-body-md text-on-surface">SYS_MONITOR_04</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-xs py-0.5 bg-surface-container-high text-on-surface-variant rounded font-label-sm text-[10px] uppercase tracking-tighter">Status Update</span>
+</td>
+<td class="px-lg py-md font-body-md text-body-md font-mono text-secondary">T2-MAIN-HVAC-CTRL</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface">Auto-balancing load distribution for Zone 4.</td>
+<td class="px-lg py-md text-right">
+<div class="inline-flex items-center gap-xs px-sm py-0.5 bg-primary/10 text-primary rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-sm text-[11px] font-bold">LIVE</span>
+</div>
+</td>
+</tr>
+<!-- Row 3 - Critical -->
+<tr class="hover:bg-surface-container-low/50 transition-colors cursor-pointer group bg-error-container/5">
+<td class="px-lg py-md font-body-md text-body-md whitespace-nowrap">2024-10-24 13:55:30</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px] text-error">emergency</span>
+<span class="font-body-md text-body-md text-on-surface">SYS_AUTH_AUTHX</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-xs py-0.5 bg-error-container text-on-error-container rounded font-label-sm text-[10px] uppercase tracking-tighter">Security Alert</span>
+</td>
+<td class="px-lg py-md font-body-md text-body-md font-mono text-secondary">T2-AUTH-SRV-01</td>
+<td class="px-lg py-md font-body-md text-body-md text-error font-semibold">Multiple failed login attempts detected from [10.2.44.112].</td>
+<td class="px-lg py-md text-right">
+<div class="inline-flex items-center gap-xs px-sm py-0.5 bg-error-container text-on-error-container rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+<span class="font-label-sm text-[11px] font-bold">BLOCKED</span>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors cursor-pointer group">
+<td class="px-lg py-md font-body-md text-body-md whitespace-nowrap">2024-10-24 13:42:12</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px] text-secondary">person</span>
+<span class="font-body-md text-body-md text-on-surface">s.smith_maint</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-xs py-0.5 bg-tertiary-container text-on-tertiary-container rounded font-label-sm text-[10px] uppercase tracking-tighter">Device Login</span>
+</td>
+<td class="px-lg py-md font-body-md text-body-md font-mono text-secondary">T2-LIFT-09-SVC</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface">Service panel accessed via physical NFC key.</td>
+<td class="px-lg py-md text-right">
+<div class="inline-flex items-center gap-xs px-sm py-0.5 bg-primary/10 text-primary rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-sm text-[11px] font-bold">AUTHORIZED</span>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors cursor-pointer group">
+<td class="px-lg py-md font-body-md text-body-md whitespace-nowrap">2024-10-24 13:30:00</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">auto_mode</span>
+<span class="font-body-md text-body-md text-on-surface">CRON_BACKUP_SVR</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-xs py-0.5 bg-surface-container-high text-on-surface-variant rounded font-label-sm text-[10px] uppercase tracking-tighter">System Backup</span>
+</td>
+<td class="px-lg py-md font-body-md text-body-md font-mono text-secondary">CLD-ARC-T2-01</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface">Daily snapshot of T2 configuration completed.</td>
+<td class="px-lg py-md text-right">
+<div class="inline-flex items-center gap-xs px-sm py-0.5 bg-primary/10 text-primary rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-sm text-[11px] font-bold">ARCHIVED</span>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors cursor-pointer group">
+<td class="px-lg py-md font-body-md text-body-md whitespace-nowrap">2024-10-24 13:15:22</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px] text-secondary">person_check</span>
+<span class="font-body-md text-body-md text-on-surface">a.mercer_admin</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-xs py-0.5 bg-secondary-container text-on-secondary-fixed-variant rounded font-label-sm text-[10px] uppercase tracking-tighter">User Grant</span>
+</td>
+<td class="px-lg py-md font-body-md text-body-md font-mono text-secondary">IAM-SYSTEM-PROV</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface">Elevated privileges granted to s.maintenance_1 for 2 hours.</td>
+<td class="px-lg py-md text-right">
+<div class="inline-flex items-center gap-xs px-sm py-0.5 bg-primary/10 text-primary rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-sm text-[11px] font-bold">APPROVED</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="bg-surface-container-low px-lg py-sm border-t border-outline-variant/30 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary">Showing 1-10 of 12,482 entries</span>
+<div class="flex items-center gap-base">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-secondary hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-on-primary font-label-sm">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-secondary hover:bg-surface-container-high">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-secondary hover:bg-surface-container-high">3</button>
+<span class="px-xs text-secondary">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant text-secondary hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+</div>
+</section>
+<!-- Aesthetic Interactive Map/Status Corner (Bento Style) -->
+<section class="grid grid-cols-3 gap-lg mt-lg">
+<div class="col-span-2 relative bg-surface-container-lowest border border-outline-variant/30 rounded-xl overflow-hidden h-64 p-md">
+<div class="flex justify-between items-center relative z-10 mb-md">
+<h4 class="font-headline-md text-headline-md">Live Activity Map: Terminal 2</h4>
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+                        34 Active Logs/min
+                    </span>
+</div>
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<img class="w-full h-full object-cover grayscale" data-alt="A stylized, architectural floor plan of a modern airport terminal. The image is rendered in high-contrast light grays and thin technical lines, suggesting a blueprint or CAD drawing. Subtle digital overlays and glowing data points are scattered across the floor plan to represent sensor activity and traffic flow. The style is minimalist and corporate modern, aligned with high-density administrative interfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBU67M5vkcFIhx3oPvYV557p3oQx4l93PNjsSOKiD6IAfONQlv1TdXh9gSWrbgUqmUZGjSRPr6DDvRYMY48g-rooZvYtZQ5Bc7R0oRt07YLigFNykXaNBRrow2AmiLd1xj98aHhf-Af_daRCTa7wRisxB6EPtRgZfRe8c4-icXYMKrQ1kZnGpP0Z7sJBLxxtgzgQ2hqJ6qyjlZZnGWmTjXx1GEeJXOjDtRhOs5MbDzZl7Osolt2mGxGwHmMMfqesywzB3p81WgKr3c"/>
+</div>
+<!-- Mock Map Plot Points -->
+<div class="absolute top-1/2 left-1/3 w-3 h-3 bg-primary rounded-full shadow-[0_0_10px_#22c55e]"></div>
+<div class="absolute top-1/4 left-2/3 w-3 h-3 bg-error rounded-full shadow-[0_0_10px_#ba1a1a]"></div>
+<div class="absolute bottom-1/3 right-1/4 w-3 h-3 bg-primary rounded-full shadow-[0_0_10px_#22c55e]"></div>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<span class="font-label-sm text-outline opacity-30">TERMINAL 2 BLUEPRINT OVERLAY</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-xl p-md flex flex-col gap-md">
+<h4 class="font-headline-md text-headline-md">System Health</h4>
+<div class="space-y-sm">
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface">DATABASE SYNC</span>
+<span class="font-label-sm text-label-sm text-primary">OPTIMAL</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full">
+<div class="h-full bg-primary w-[94%] rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface">API LATENCY</span>
+<span class="font-label-sm text-label-sm text-on-surface">12ms</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full">
+<div class="h-full bg-primary w-[98%] rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-1">
+<span class="font-label-sm text-label-sm text-on-surface">STORAGE CAPACITY</span>
+<span class="font-label-sm text-label-sm text-secondary">64%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full">
+<div class="h-full bg-secondary w-[64%] rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="mt-auto bg-surface-container-low p-sm rounded-lg flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">cloud_done</span>
+<span class="font-body-md text-body-md text-on-surface">Cloud replication active</span>
+</div>
+</div>
+</section>
+</main>
+<!-- FOOTER -->
+<footer class="ml-[260px] w-[calc(100%-260px)] bg-surface-container-low border-t border-outline-variant flex justify-between items-center px-lg py-sm">
+<span class="font-caption text-caption text-secondary">© 2024 SkyHub Operations. All rights reserved.</span>
+<div class="flex items-center gap-lg">
+<a class="font-caption text-caption text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Legal</a>
+<a class="font-caption text-caption text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-caption text-caption text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Support</a>
+<a class="font-caption text-caption text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Documentation</a>
+</div>
+</footer>
+<!-- INTERACTION SCRIPTS -->
+<script>
+        // Simple micro-interactions
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('click', () => {
+                // Open a detail drawer (Conceptual)
+                console.log('Opening detail view for log entry...');
+                row.classList.toggle('bg-primary-container/5');
+            });
+        });
+
+        // Search bar animation focus
+        const globalSearch = document.querySelector('input[placeholder="Global system search..."]');
+        globalSearch.addEventListener('focus', () => {
+            globalSearch.classList.add('w-80');
+        });
+        globalSearch.addEventListener('blur', () => {
+            globalSearch.classList.remove('w-80');
+        });
+    </script>
+</body></html>

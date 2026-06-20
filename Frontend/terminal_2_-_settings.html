@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Global Settings | SkyHub Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#bccbb9",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-primary-fixed-variant": "#005321",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#004395",
+                        "on-secondary-container": "#5c647a",
+                        "surface-dim": "#d8dadc",
+                        "surface-bright": "#f7f9fb",
+                        "on-surface-variant": "#3d4a3d",
+                        "inverse-primary": "#4ae176",
+                        "primary-container": "#22c55e",
+                        "outline": "#6d7b6c",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#dae2fd",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "tertiary-fixed": "#d8e2ff",
+                        "secondary-container": "#dae2fd",
+                        "on-tertiary-container": "#003d88",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#004b1e",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-primary-fixed": "#002109",
+                        "inverse-surface": "#2d3133",
+                        "surface-tint": "#006e2f",
+                        "on-secondary": "#ffffff",
+                        "primary": "#006e2f",
+                        "on-surface": "#191c1e",
+                        "secondary": "#565e74",
+                        "surface-container-low": "#f2f4f6",
+                        "primary-fixed": "#6bff8f",
+                        "on-tertiary-fixed": "#001a42",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#adc6ff",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-container": "#eceef0",
+                        "surface": "#f7f9fb",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary-fixed": "#131b2e",
+                        "tertiary-container": "#82abff",
+                        "tertiary": "#005ac2",
+                        "background": "#f7f9fb",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "xs": "8px",
+                        "sm": "12px",
+                        "sidebar-width": "260px",
+                        "md": "16px",
+                        "container-gap": "20px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Hanken Grotesk"],
+                        "caption": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "metric-xl": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                        "caption": ["11px", {"lineHeight": "14px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "metric-xl": ["36px", {"lineHeight": "44px", "fontWeight": "700"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Hanken Grotesk', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #bccbb9; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-sm flex flex-col gap-xs p-md z-50">
+<div class="px-md py-lg">
+<h1 class="font-headline-lg text-headline-lg text-primary dark:text-primary-fixed-dim">SkyHub Admin</h1>
+<p class="font-body-md text-body-md text-secondary">Terminal 3 Ops</p>
+</div>
+<nav class="flex-1 space-y-base overflow-y-auto">
+<!-- Navigation Items Mapping -->
+<a class="flex items-center gap-md px-md py-sm text-secondary dark:text-on-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-secondary dark:text-on-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-body-md text-body-md">Floor Heatmap</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-secondary dark:text-on-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">wc</span>
+<span class="font-body-md text-body-md">Washrooms</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-secondary dark:text-on-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Live WHI</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-secondary dark:text-on-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">report_problem</span>
+<span class="font-body-md text-body-md">Incidents</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-secondary dark:text-on-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">sensors</span>
+<span class="font-body-md text-body-md">Device Status</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-secondary dark:text-on-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-secondary dark:text-on-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-md text-body-md">Audit Log</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-secondary dark:text-on-secondary-fixed-dim hover:bg-surface-container-high dark:hover:bg-surface-variant transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-body-md text-body-md">Profile</span>
+</a>
+<!-- ACTIVE TAB: Settings -->
+<a class="flex items-center gap-md px-md py-sm bg-primary-container/15 text-primary dark:bg-primary-fixed-dim/15 dark:text-primary-fixed-dim rounded-full transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-md flex items-center gap-md border-t border-outline-variant">
+<img alt="Airport Admin Profile" class="w-10 h-10 rounded-full object-cover" data-alt="A professional headshot of a female airport operations administrator with a focused and confident expression. She is in a modern office environment with subtle technical equipment in the background. The lighting is crisp and even, emphasizing a high-end corporate aesthetic with a professional color palette of navy and white." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqajkQAzANkJkAKIbrLrxyBmL8IujcxJJwvHL0Yu6ctZV9vC7BPv-9V-27Z6wleSjEDQRo3PE2iCktz7pkG93G2CgAp-bve0DSPkK-dv1v8NC5p-CRaXYZpwQoIvnJIueW8SEnBkQ1LIzGH4Kbr_nFGAiW4F3UYzPuFF1yACcBtVc_5bLRT4902OnEzEor6x5I66PDTX0zFMciQQg-xL_AXPg_iSYc2v7SHKTPtoVNZTfACDRu2kzftjCpUcLIpY3Mx18-L59fUrk"/>
+<div class="overflow-hidden">
+<p class="font-body-md text-body-md font-bold truncate">A. Henderson</p>
+<p class="font-caption text-caption text-secondary truncate">Chief Controller</p>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 bg-surface-bright dark:bg-background border-b border-outline-variant dark:border-outline flex items-center justify-between px-lg z-40">
+<div class="flex items-center gap-md">
+<h2 class="font-headline-md text-headline-md text-on-surface dark:text-on-background uppercase tracking-tight">Airport Terminal Control</h2>
+<span class="bg-primary-container text-on-primary-container px-xs py-[2px] rounded text-[10px] font-bold uppercase">v2.4.1</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative w-64">
+<input class="w-full bg-surface-container-low border-none rounded-full py-base px-md font-label-sm text-label-sm focus:ring-1 focus:ring-primary" placeholder="Search parameters..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-all">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-all">schedule</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-all">info</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[260px] pt-16 min-h-screen p-xl bg-background">
+<div class="max-w-6xl mx-auto">
+<header class="mb-xl flex justify-between items-end">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Global Settings</h1>
+<p class="font-body-md text-body-md text-secondary">Configure system-wide operational thresholds and terminal parameters.</p>
+</div>
+<div class="flex gap-sm">
+<button class="bg-surface-container-high text-on-surface px-lg py-sm rounded font-label-sm text-label-sm hover:bg-surface-variant transition-colors">DISCARD CHANGES</button>
+<button class="bg-primary text-on-primary px-xl py-sm rounded font-label-sm text-label-sm hover:opacity-90 transition-all shadow-md">SAVE CONFIGURATION</button>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-lg">
+<!-- Section: System Thresholds (WHI) -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant p-lg rounded shadow-sm">
+<div class="flex items-center gap-sm mb-lg border-b border-outline-variant pb-md">
+<span class="material-symbols-outlined text-primary">warning</span>
+<h3 class="font-headline-md text-headline-md">System Thresholds (WHI Alerts)</h3>
+</div>
+<div class="grid grid-cols-2 gap-xl">
+<div class="space-y-md">
+<label class="block">
+<span class="font-label-sm text-label-sm text-secondary block mb-xs">CRITICAL THRESHOLD (%)</span>
+<input class="w-full accent-error" max="100" min="0" type="range" value="85"/>
+<div class="flex justify-between font-caption text-caption mt-xs text-error font-bold">
+<span>ALERT TRIGGERED AT 85%</span>
+<span>HIGH</span>
+</div>
+</label>
+<label class="block pt-md">
+<span class="font-label-sm text-label-sm text-secondary block mb-xs">AMBER ALERT THRESHOLD (%)</span>
+<input class="w-full accent-tertiary" max="100" min="0" type="range" value="65"/>
+<div class="flex justify-between font-caption text-caption mt-xs text-tertiary font-bold">
+<span>WARNING AT 65%</span>
+<span>MEDIUM</span>
+</div>
+</label>
+</div>
+<div class="bg-surface-container-low p-md rounded border border-outline-variant/50">
+<h4 class="font-label-sm text-label-sm mb-sm text-primary">ALERT ESCALATION LOGIC</h4>
+<div class="space-y-sm">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md">Notify Operations Manager</span>
+<input checked="" class="rounded text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md">Auto-Dispatch Cleaning Crew</span>
+<input checked="" class="rounded text-primary focus:ring-primary" type="checkbox"/>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md">Emergency PA Announcement</span>
+<input class="rounded text-primary focus:ring-primary" type="checkbox"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Device Polling -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant p-lg rounded shadow-sm">
+<div class="flex items-center gap-sm mb-lg border-b border-outline-variant pb-md">
+<span class="material-symbols-outlined text-primary">sensors</span>
+<h3 class="font-headline-md text-headline-md">Device Polling</h3>
+</div>
+<div class="space-y-lg">
+<div>
+<span class="font-label-sm text-label-sm text-secondary block mb-xs">IOT POLLING FREQUENCY</span>
+<select class="w-full bg-surface-container-low border-outline-variant rounded p-sm font-body-md text-body-md">
+<option>5 Seconds (Real-time)</option>
+<option selected="">15 Seconds (Optimized)</option>
+<option>60 Seconds (Low Power)</option>
+<option>5 Minutes (Summary Only)</option>
+</select>
+</div>
+<div class="p-md bg-secondary-container/10 border border-secondary-container rounded">
+<p class="font-caption text-caption text-secondary">
+<span class="material-symbols-outlined text-base align-middle mr-xs">info</span>
+                                Optimized polling reduces network congestion by 34% in Terminal 3.
+                            </p>
+</div>
+<div class="flex items-center justify-between py-xs border-t border-outline-variant pt-md">
+<span class="font-body-md text-body-md">Diagnostic Mode</span>
+<div class="w-12 h-6 bg-surface-container-high rounded-full relative cursor-pointer">
+<div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full shadow transition-all"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Terminal Operating Hours -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container-lowest border border-outline-variant p-lg rounded shadow-sm">
+<div class="flex items-center gap-sm mb-lg border-b border-outline-variant pb-md">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<h3 class="font-headline-md text-headline-md">Terminal Operating Hours</h3>
+</div>
+<div class="space-y-md">
+<div class="flex items-center gap-md">
+<div class="flex-1">
+<span class="font-label-sm text-label-sm text-secondary block mb-xs">OPENING TIME</span>
+<input class="w-full bg-surface-container-low border-outline-variant rounded p-sm font-body-md" type="time" value="04:00"/>
+</div>
+<div class="flex-1">
+<span class="font-label-sm text-label-sm text-secondary block mb-xs">CLOSING TIME</span>
+<input class="w-full bg-surface-container-low border-outline-variant rounded p-sm font-body-md" type="time" value="23:30"/>
+</div>
+</div>
+<div class="pt-sm">
+<span class="font-label-sm text-label-sm text-secondary block mb-sm">PEAK HOURS OVERRIDE</span>
+<div class="flex flex-wrap gap-xs">
+<span class="px-sm py-xs bg-primary-container/20 text-primary-container border border-primary-container font-label-sm text-label-sm rounded-full">06:00 - 09:00</span>
+<span class="px-sm py-xs bg-primary-container/20 text-primary-container border border-primary-container font-label-sm text-label-sm rounded-full">17:00 - 20:00</span>
+<button class="px-sm py-xs border border-outline border-dashed text-secondary font-label-sm text-label-sm rounded-full hover:bg-surface-container-high">+ ADD RANGE</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Integration Keys -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container-lowest border border-outline-variant p-lg rounded shadow-sm">
+<div class="flex items-center gap-sm mb-lg border-b border-outline-variant pb-md">
+<span class="material-symbols-outlined text-primary">key</span>
+<h3 class="font-headline-md text-headline-md">Integration &amp; API Keys</h3>
+</div>
+<div class="space-y-md">
+<div class="grid grid-cols-12 gap-md items-end">
+<div class="col-span-10">
+<span class="font-label-sm text-label-sm text-secondary block mb-xs">PRODUCTION ENVIRONMENT KEY</span>
+<div class="flex items-center bg-surface-container-low border border-outline-variant rounded px-md py-sm">
+<span class="font-body-md text-body-md text-secondary font-mono flex-1">sk_prod_99x_••••••••••••••••••••3a2f</span>
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:text-primary">visibility</span>
+</div>
+</div>
+<div class="col-span-2">
+<button class="w-full bg-surface-container-high p-[10px] rounded hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined align-middle">content_copy</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-md items-end">
+<div class="col-span-10">
+<span class="font-label-sm text-label-sm text-secondary block mb-xs">STAGING/DEV WEBHOOK</span>
+<div class="flex items-center bg-surface-container-low border border-outline-variant rounded px-md py-sm">
+<span class="font-body-md text-body-md text-secondary font-mono flex-1">https://api.skyhub.ops/v2/webhooks/T3</span>
+</div>
+</div>
+<div class="col-span-2">
+<button class="w-full bg-surface-container-high p-[10px] rounded hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined align-middle">refresh</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Full Width Activity Card -->
+<div class="col-span-12 bg-surface-container-low border border-outline-variant p-lg rounded relative overflow-hidden group">
+<div class="absolute inset-0 opacity-5 pointer-events-none">
+
+</div>
+<div class="relative z-10 flex justify-between items-center">
+<div class="flex items-center gap-lg">
+<div class="p-md bg-white rounded-xl shadow-sm">
+<span class="material-symbols-outlined text-primary scale-125">verified_user</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md">Security &amp; Compliance Baseline</h4>
+<p class="font-body-md text-body-md text-secondary">Last certified audit completed on Oct 24, 2024. Next scan in 12 days.</p>
+</div>
+</div>
+<button class="bg-primary-container text-on-primary-container px-lg py-md rounded-xl font-label-sm text-label-sm font-bold flex items-center gap-xs hover:shadow-lg transition-all group-active:scale-95">
+                            VIEW AUDIT LOGS
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="ml-[260px] w-[calc(100%-260px)] bg-surface-container-low dark:bg-surface-container-highest border-t border-outline-variant dark:border-outline flex justify-between items-center px-lg py-sm">
+<p class="font-caption text-caption text-secondary">© 2024 SkyHub Operations. All rights reserved.</p>
+<div class="flex gap-lg">
+<a class="font-caption text-caption text-on-secondary-fixed-variant dark:text-on-secondary-container hover:text-primary transition-colors" href="#">Legal</a>
+<a class="font-caption text-caption text-on-secondary-fixed-variant dark:text-on-secondary-container hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-caption text-caption text-on-secondary-fixed-variant dark:text-on-secondary-container hover:text-primary transition-colors" href="#">Support</a>
+<a class="font-caption text-caption text-on-secondary-fixed-variant dark:text-on-secondary-container hover:text-primary transition-colors" href="#">Documentation</a>
+</div>
+</footer>
+<script>
+        // Micro-interactions for toggles and range inputs
+        document.querySelectorAll('input[type="range"]').forEach(input => {
+            input.addEventListener('input', (e) => {
+                const value = e.target.value;
+                const labelSpan = e.target.nextElementSibling.firstElementChild;
+                const baseText = labelSpan.innerText.split('AT')[0];
+                labelSpan.innerText = `${baseText}AT ${value}%`;
+            });
+        });
+
+        const toggles = document.querySelectorAll('.cursor-pointer > .w-12');
+        toggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const dot = toggle.querySelector('div');
+                const isOff = dot.classList.contains('left-1');
+                if (isOff) {
+                    dot.classList.remove('left-1');
+                    dot.classList.add('translate-x-6');
+                    toggle.classList.replace('bg-surface-container-high', 'bg-primary-container');
+                } else {
+                    dot.classList.add('left-1');
+                    dot.classList.remove('translate-x-6');
+                    toggle.classList.replace('bg-primary-container', 'bg-surface-container-high');
+                }
+            });
+        });
+    </script>
+</body></html>

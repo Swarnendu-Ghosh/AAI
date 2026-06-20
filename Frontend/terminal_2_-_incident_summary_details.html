@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SkyHub Admin - Incident #INC-M03-1024</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#82abff",
+                    "on-background": "#191c1e",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#adc6ff",
+                    "surface-dim": "#d8dadc",
+                    "on-secondary": "#ffffff",
+                    "primary": "#006e2f",
+                    "primary-fixed-dim": "#4ae176",
+                    "outline": "#6d7b6c",
+                    "on-primary-fixed-variant": "#005321",
+                    "on-primary-container": "#004b1e",
+                    "surface-tint": "#006e2f",
+                    "surface-bright": "#f7f9fb",
+                    "on-tertiary-fixed": "#001a42",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-surface": "#191c1e",
+                    "surface-container-low": "#f2f4f6",
+                    "outline-variant": "#bccbb9",
+                    "on-tertiary-fixed-variant": "#004395",
+                    "on-secondary-container": "#5c647a",
+                    "on-tertiary-container": "#003d88",
+                    "on-secondary-fixed": "#131b2e",
+                    "inverse-surface": "#2d3133",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#dae2fd",
+                    "primary-container": "#22c55e",
+                    "on-surface-variant": "#3d4a3d",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "surface-variant": "#e0e3e5",
+                    "tertiary-fixed": "#d8e2ff",
+                    "surface-container-high": "#e6e8ea",
+                    "background": "#f7f9fb",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#dae2fd",
+                    "secondary": "#565e74",
+                    "on-primary-fixed": "#002109",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface": "#f7f9fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-gap": "20px",
+                    "base": "4px",
+                    "sm": "12px",
+                    "md": "16px",
+                    "xs": "8px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "sidebar-width": "260px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Hanken Grotesk"],
+                    "caption": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"],
+                    "metric-xl": ["Hanken Grotesk"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "caption": ["11px", {"lineHeight": "14px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "metric-xl": ["36px", {"lineHeight": "44px", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Hanken Grotesk', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for better density visibility */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #bccbb9; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #6d7b6c; }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface">
+<!-- SideNavBar Anchor -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-surface-container-lowest border-r border-outline-variant flex flex-col gap-xs p-md z-50">
+<div class="mb-lg px-xs">
+<h1 class="font-headline-lg text-headline-lg text-primary">SkyHub Admin</h1>
+<p class="font-body-md text-body-md text-secondary">Terminal 3 Ops</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Navigation Items Mapping -->
+<a class="flex items-center gap-md p-sm text-secondary hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md p-sm text-secondary hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-body-md text-body-md">Floor Heatmap</span>
+</a>
+<a class="flex items-center gap-md p-sm text-secondary hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">wc</span>
+<span class="font-body-md text-body-md">Washrooms</span>
+</a>
+<a class="flex items-center gap-md p-sm text-secondary hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Live WHI</span>
+</a>
+<!-- Active State Logic: Incidents -->
+<a class="flex items-center gap-md p-sm bg-primary-container/15 text-primary rounded-full cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">report_problem</span>
+<span class="font-body-md text-body-md">Incidents</span>
+</a>
+<a class="flex items-center gap-md p-sm text-secondary hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">sensors</span>
+<span class="font-body-md text-body-md">Device Status</span>
+</a>
+<a class="flex items-center gap-md p-sm text-secondary hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+<a class="flex items-center gap-md p-sm text-secondary hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-md text-body-md">Audit Log</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-md px-xs">
+<div class="flex items-center gap-sm">
+<img alt="Airport Admin Profile" class="w-10 h-10 rounded-full object-cover" data-alt="A professional headshot of a female airport operations manager in a minimalist office environment. She is wearing a modern dark slate blazer and has a confident, focused expression suitable for a high-stakes infrastructure role. The lighting is crisp and cool, reflecting the corporate modern and technological aesthetic of an advanced facility management platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk-MLEvUR6ZLRSs9bIPmJn4-KvuNx8fDH2MD1uH4G8NyfvMapP_q16T9IMev69ZhaPl0TcpqviLOQOed9g9HuocTuQCDNhGNVQT8KmNsRfQFozjPw3_aAoa3z2glQ17mhxbJ77m2jFSxuPm27RZ3XfdpCOhdWZjlJNHHY1RuyWtACQLeFHcqQUeuLBTD8hb5Gt44mPWo9jAvx2_hcftbnn3AqJXg_iw8xfC6EyLPp2GHvtIVJ-Wtl1ljU9B6jmg8YsgpaNZw5cuNg"/>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface">M. Henderson</p>
+<p class="font-caption text-caption text-secondary">Chief Ops Officer</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Anchor -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 bg-surface-bright border-b border-outline-variant flex items-center justify-between px-lg z-40">
+<div class="flex items-center gap-md">
+<button class="p-xs hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined text-secondary">arrow_back</span>
+</button>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Incident #INC-M03-1024</h2>
+<p class="font-label-sm text-label-sm text-secondary">Unit M03 Level 2 • International Departures</p>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-[18px]">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-sm w-64 focus:ring-1 focus:ring-primary" placeholder="Search incidents..." type="text"/>
+</div>
+<div class="flex items-center gap-md text-secondary">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-all">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-all">schedule</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-all">info</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] pt-16 min-h-screen p-lg">
+<div class="max-w-7xl mx-auto space-y-container-gap">
+<!-- Hero Stats Row (Bento Style) -->
+<div class="grid grid-cols-12 gap-container-gap">
+<!-- Status & Identification -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-lg">
+<div class="space-y-sm">
+<div class="flex items-center gap-sm">
+<span class="px-md py-1 bg-amber-100 text-amber-800 rounded-full font-label-sm text-label-sm flex items-center gap-xs">
+<span class="w-2 h-2 bg-amber-600 rounded-full animate-pulse"></span>
+                                In Progress
+                            </span>
+<span class="text-secondary font-label-sm text-label-sm uppercase tracking-wider">Priority: High</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">HVAC Sensor Malfunction: Critical Warning</h3>
+<p class="text-on-surface-variant font-body-md max-w-xl leading-relaxed">
+                            Terminal 3, Unit M03 reported anomalous temperature spike (28°C) in sterile zone area. Automated suppression systems on standby.
+                        </p>
+</div>
+<div class="flex flex-col gap-xs min-w-[200px]">
+<button class="w-full py-md px-lg bg-primary text-on-primary rounded-xl font-body-md font-bold shadow-md hover:brightness-110 active:scale-95 transition-all">
+                            Mark Resolved
+                        </button>
+<button class="w-full py-md px-lg bg-surface-container-high text-on-surface rounded-xl font-body-md font-bold hover:bg-surface-variant transition-all border border-outline-variant">
+                            Reassign Personnel
+                        </button>
+</div>
+</div>
+<!-- Personnel Assigned (Small Bento) -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm space-y-md">
+<h4 class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Personnel Assigned</h4>
+<div class="flex items-center gap-md bg-surface-container-low p-sm rounded-lg">
+<div class="w-12 h-12 bg-primary-container/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">engineering</span>
+</div>
+<div>
+<p class="font-body-lg text-on-surface">Tech Group Delta</p>
+<p class="font-caption text-caption text-secondary">3 Personnel • ETA: 4m</p>
+</div>
+</div>
+<div class="flex -space-x-2">
+<img alt="Team 1" class="w-8 h-8 rounded-full border-2 border-surface-container-lowest" data-alt="Close up portrait of a male technical maintenance staff member wearing a high-visibility yellow vest and a safety helmet. He is holding a digital tablet device with an interface showing technical schematics. The background is a clean, modern airport terminal setting with soft daylight and high-tech infrastructure details." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_D8gBCuRZmpnOHxR0QReGgrSC4pobQ_O1FYAsX2zQSLNRh0Gi8UTCyVvHD-haMPUzDNuret7onKOyDCRUgn9EugGuoXI48en-_HBpJVmxNVFbWSItdltLvJP16oXIYe4VYGGD4GnWnWC4f8InyiTVvWWyJUIxrnMguEfFEt9rcxjbFflplha9917K23TQfQqVWeCmbOoLangysECX9emS0aDdPW0DKEf1izC-N6mFZ-xcWwShvAowc23zcuM7nmvAqsT008qMd6U"/>
+<img alt="Team 2" class="w-8 h-8 rounded-full border-2 border-surface-container-lowest" data-alt="Portrait of a young male airport security and maintenance specialist in a navy blue uniform. He is looking directly at the camera with a professional and vigilant expression. The background features structural steel beams and large glass windows of a modern airport terminal, maintaining the corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6hOs6uKn6MU1xUFm_cJQHcnCYnineYKcxhgvW69LjE6G6KK3U2v4q8tYFtkNMg2EfqeTzoFX3s-_JmT3F7O1yCwgG9oG2-9mMiPGOHNKY3SyvGfY_9UV8LlF8IFKzdJrf7WlPNnh8j2t39bupyy9IXmqSQ3nuCUBn3BFcU07tDp6C0u9QUNtljEed2N06aP63TUFT2KcMAYsy1yRI7S0456kYCAIwGYxcNTV1hT9CqY4D3jQjEoiAfk00rHbXEkaAe443mWMW4dg"/>
+<img alt="Team 3" class="w-8 h-8 rounded-full border-2 border-surface-container-lowest" data-alt="Close up portrait of a female operations engineer wearing a headset and looking at monitors off-camera. She has a focused and serious expression, reflecting the high-stakes environment of airport terminal control. The lighting is cool-toned and professional, consistent with a technologically advanced control room atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlO_CFbEAWtkYtUd8QThP5kK-82bqveEKaEjynGgXVc_6RDxhd6dvgvmF0EwojFrUwZhviAKHH5O6-K-xng23cSiKfdCqENRCTyIK_nWRuq6ODhkYmUXg6N9abNAYqE12bklBqNkXFKQPEFR1RwWUskEAU0CrGfPlomeaDKZ1HygtOarRK44la7sc2bqbZdiVN4ZeOuo7GQCI3DhFQKhzMImKRQAxmu7R_qmbW2E8lqRMzOXxNDn8wtagV19cLkYlHVX5EFtwrcH4"/>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-surface-container-highest flex items-center justify-center text-[10px] font-bold">+2</div>
+</div>
+</div>
+</div>
+<!-- Content Grid: Timeline and Map -->
+<div class="grid grid-cols-12 gap-container-gap">
+<!-- Timeline/Event Log -->
+<div class="col-span-12 lg:col-span-8 space-y-container-gap">
+<!-- Summary Card -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm">
+<h4 class="font-headline-md text-headline-md mb-lg">Technical Summary</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+<div class="space-y-1">
+<p class="font-caption text-caption text-secondary uppercase tracking-wider">Time Happened</p>
+<p class="font-body-lg text-body-lg text-on-surface">10:24:15 AM</p>
+</div>
+<div class="space-y-1">
+<p class="font-caption text-caption text-secondary uppercase tracking-wider">Detection Source</p>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">sensors</span>
+<p class="font-body-lg text-body-lg text-on-surface">Auto-Sensor #882</p>
+</div>
+</div>
+<div class="space-y-1">
+<p class="font-caption text-caption text-secondary uppercase tracking-wider">Duration</p>
+<p class="font-body-lg text-body-lg text-on-surface">00:32:11</p>
+</div>
+<div class="space-y-1">
+<p class="font-caption text-caption text-secondary uppercase tracking-wider">Risk Level</p>
+<p class="font-body-lg text-body-lg text-error">Elevated (Level 2)</p>
+</div>
+</div>
+</div>
+<!-- Event Log -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-center mb-lg">
+<h4 class="font-headline-md text-headline-md">Incident Activity Log</h4>
+<button class="text-primary font-label-sm text-label-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">add_notes</span>
+                                Add Update
+                            </button>
+</div>
+<div class="space-y-0 relative">
+<!-- Vertical Line -->
+<div class="absolute left-[15px] top-4 bottom-4 w-[2px] bg-outline-variant/30"></div>
+<!-- Log Entry 1 -->
+<div class="relative pl-10 pb-lg">
+<div class="absolute left-0 top-1 w-8 h-8 rounded-full bg-surface-container-highest border-4 border-surface-container-lowest flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-secondary text-[14px]">update</span>
+</div>
+<div class="space-y-xs">
+<div class="flex items-center justify-between">
+<p class="font-body-lg font-bold text-on-surface">Status Update: Dispatching Team</p>
+<span class="font-caption text-caption text-secondary">10:48 AM</span>
+</div>
+<p class="font-body-md text-on-surface-variant leading-snug bg-surface-container-low p-md rounded-lg">
+                                        Tech Group Delta has been dispatched to Level 2 sterile zone. ETA was confirmed by team lead Henderson.
+                                    </p>
+</div>
+</div>
+<!-- Log Entry 2 -->
+<div class="relative pl-10 pb-lg">
+<div class="absolute left-0 top-1 w-8 h-8 rounded-full bg-primary-container/30 border-4 border-surface-container-lowest flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-primary text-[14px]">person_check</span>
+</div>
+<div class="space-y-xs">
+<div class="flex items-center justify-between">
+<p class="font-body-lg font-bold text-on-surface">Incident Assigned</p>
+<span class="font-caption text-caption text-secondary">10:35 AM</span>
+</div>
+<p class="font-body-md text-on-surface-variant leading-snug">
+                                        Incident reviewed by Operations Desk. Assigned to HVAC specialist group.
+                                    </p>
+</div>
+</div>
+<!-- Log Entry 3 -->
+<div class="relative pl-10">
+<div class="absolute left-0 top-1 w-8 h-8 rounded-full bg-error-container border-4 border-surface-container-lowest flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-error text-[14px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="space-y-xs">
+<div class="flex items-center justify-between">
+<p class="font-body-lg font-bold text-on-surface">Initial Detection</p>
+<span class="font-caption text-caption text-secondary">10:24 AM</span>
+</div>
+<p class="font-body-md text-on-surface-variant leading-snug">
+                                        Autonomous sensor #882 detected temperature spike at 28.4°C. Localized humidity drop triggered secondary alert.
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Spatial Overlay / Map -->
+<div class="col-span-12 lg:col-span-4 space-y-container-gap">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+<div class="p-md border-b border-outline-variant flex items-center justify-between">
+<h4 class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Location Matrix</h4>
+<span class="text-primary font-label-sm text-label-sm cursor-pointer hover:underline">Full Map View</span>
+</div>
+<div class="relative h-80 bg-surface-container-highest group">
+<!-- Placeholder for map - in reality a map component would go here -->
+<div class="absolute inset-0 bg-slate-200/50 overflow-hidden">
+<img alt="Floor Plan" class="w-full h-full object-cover mix-blend-multiply opacity-60" data-alt="A highly detailed architectural blueprint and floor plan of a modern airport terminal. The image features thin, crisp white lines on a subtle blue-grey background, depicting gates, security lanes, and seating areas. Glowing red and amber digital overlays highlight a specific zone (Unit M03) to represent a localized incident, with technical data streams scrolling on the edges for a high-tech facility management aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH5YDXkAJhIpcjGA9GiIe85KTzwjN2v8IPldU7rB_KTf-qJKWk1JQrij-FgfAww2ovYuOvuiiAvTkQy6u7juYSEDU_Ctg6CTCG-mK9jJFmvfyB_eVucOp8_iSBLVi8BonNx60Kyzqe4bxort9fvRtGfCM3bBZEqWqrpfqVPwOdoyz-f-P6UT09Pee2DZNWw9AsyCoFOvSleKTytzmn0H41vyjQv321LTRy2G_A_8am4RJ_UkqCOVF_IJxSEHZlGeEimiS1bamfbew"/>
+<!-- Spatial Overlay Pulse -->
+<div class="absolute top-[40%] left-[60%] -translate-x-1/2 -translate-y-1/2">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-12 h-12 bg-error/30 rounded-full animate-ping"></div>
+<div class="absolute w-8 h-8 bg-error/50 rounded-full"></div>
+<div class="relative w-4 h-4 bg-error rounded-full border-2 border-white shadow-xl"></div>
+<div class="absolute top-6 left-6 bg-surface-container-lowest border border-outline-variant px-sm py-xs rounded-lg shadow-lg whitespace-nowrap">
+<p class="font-label-sm text-label-sm font-bold text-on-surface">Unit M03-1024</p>
+<p class="font-caption text-caption text-secondary">Area Heat: 28.4°C</p>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-4 right-4 flex flex-col gap-2">
+<button class="w-10 h-10 bg-surface-container-lowest rounded-full shadow-md flex items-center justify-center hover:bg-surface-container-high">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="w-10 h-10 bg-surface-container-lowest rounded-full shadow-md flex items-center justify-center hover:bg-surface-container-high">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+</div>
+<div class="p-md space-y-sm">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary">pin_drop</span>
+<div>
+<p class="font-body-md font-bold text-on-surface">Terminal 3, Level 2</p>
+<p class="font-caption text-caption text-secondary">Sector 12B - Sterile Zone</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary">stairs</span>
+<div>
+<p class="font-body-md font-bold text-on-surface">Nearest Egress</p>
+<p class="font-caption text-caption text-secondary">Gate B22 Service Elevator (12m)</p>
+</div>
+</div>
+</div>
+</div>
+<!-- System Diagnostics Card -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm space-y-md">
+<h4 class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">System Diagnostics</h4>
+<div class="space-y-sm">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">HVAC Controller M03</span>
+<span class="text-error font-bold">Unresponsive</span>
+</div>
+<div class="w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden">
+<div class="bg-error h-full" style="width: 100%"></div>
+</div>
+<div class="flex justify-between items-center text-sm pt-xs">
+<span class="text-on-surface-variant">Air Flow Rate</span>
+<span class="text-primary font-bold">Normal</span>
+</div>
+<div class="w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 85%"></div>
+</div>
+<div class="flex justify-between items-center text-sm pt-xs">
+<span class="text-on-surface-variant">Secondary Sensor #883</span>
+<span class="text-on-surface font-bold">Online</span>
+</div>
+<div class="w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 100%"></div>
+</div>
+</div>
+<button class="w-full py-sm text-primary font-body-md border border-primary/20 rounded-lg hover:bg-primary/5 transition-colors">
+                            Run Full Diagnostic
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Anchor -->
+<footer class="ml-[260px] w-[calc(100%-260px)] bg-surface-container-low border-t border-outline-variant flex justify-between items-center px-lg py-sm">
+<p class="font-caption text-caption text-on-secondary-fixed-variant">© 2024 SkyHub Operations. All rights reserved.</p>
+<div class="flex gap-lg">
+<a class="font-caption text-caption text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Legal</a>
+<a class="font-caption text-caption text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-caption text-caption text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Support</a>
+<a class="font-caption text-caption text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Documentation</a>
+</div>
+</footer>
+<script>
+        // Micro-interaction: Toggle sidebar active state simulated visually
+        document.querySelectorAll('aside nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                document.querySelectorAll('aside nav a').forEach(l => {
+                    l.classList.remove('bg-primary-container/15', 'text-primary', 'rounded-full');
+                    l.classList.add('text-secondary');
+                });
+                link.classList.remove('text-secondary');
+                link.classList.add('bg-primary-container/15', 'text-primary', 'rounded-full');
+            });
+        });
+    </script>
+</body></html>
