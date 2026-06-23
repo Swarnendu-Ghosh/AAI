@@ -1,0 +1,519 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>AeroMetric Insight - Terminal Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#6add83",
+                        "primary-container": "#0062e6",
+                        "tertiary-fixed": "#ffdadb",
+                        "surface": "#f8f9ff",
+                        "secondary": "#006e2e",
+                        "primary": "#004cb5",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed": "#002109",
+                        "surface-tint": "#0057ce",
+                        "surface-bright": "#f8f9ff",
+                        "on-background": "#0b1c30",
+                        "primary-fixed-dim": "#b1c5ff",
+                        "inverse-primary": "#b1c5ff",
+                        "primary-fixed": "#dae2ff",
+                        "outline-variant": "#c2c6d7",
+                        "on-surface": "#0b1c30",
+                        "on-tertiary-fixed": "#40000d",
+                        "on-tertiary-container": "#ffe5e6",
+                        "on-primary-fixed-variant": "#00419e",
+                        "on-error-container": "#93000a",
+                        "on-surface-variant": "#424654",
+                        "on-primary-fixed": "#001946",
+                        "secondary-fixed": "#87fb9c",
+                        "surface-container-high": "#dce9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "on-secondary-fixed-variant": "#005321",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-container": "#cd1f45",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#eff4ff",
+                        "background": "#f8f9ff",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#87fb9c",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-primary-container": "#e6ebff",
+                        "on-tertiary-fixed-variant": "#92002a",
+                        "tertiary": "#a70031",
+                        "on-secondary-container": "#007432",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "outline": "#727786"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "card-padding": "24px",
+                        "margin-page": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "data-num-lg": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "title-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "data-num-lg": ["36px", {"lineHeight": "1", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 gap-2 border-r border-outline-variant bg-surface-container-low w-[240px] flex-shrink-0 z-50">
+<div class="flex flex-col gap-1 mb-8 px-4">
+<h1 class="font-title-lg text-title-lg font-black text-primary">AeroMetric</h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Management Portal</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="flight_takeoff">flight_takeoff</span>
+<span class="font-label-md text-label-md">Airports</span>
+</a>
+<a class="flex items-center gap-3 bg-surface-container-highest text-primary rounded-lg px-4 py-3 border-l-4 border-primary transition-all duration-200 scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="domain" style="font-variation-settings: 'FILL' 1;">domain</span>
+<span class="font-label-md text-label-md">Terminals</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="font-label-md text-label-md">Incidents</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Users</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span class="font-label-md text-label-md">Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-surface-container-high rounded-xl flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold">SA</div>
+<div class="flex flex-col overflow-hidden">
+<span class="text-xs font-bold truncate">Super Admin</span>
+<span class="text-[10px] opacity-70">Admin Mode</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[240px] flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center px-margin-page w-full h-16 bg-surface border-b border-outline-variant shrink-0 z-40">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant opacity-60 group-focus-within:text-primary" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-body-sm focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search terminals, locations, or IDs..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="font-label-md text-label-md font-bold">Terminal Management</p>
+<p class="text-[10px] text-primary">AeroMetric Insight</p>
+</div>
+<img alt="Super Admin Profile Avatar" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_eIC98e-Tl6R_MPDH5Eexe65pDArvA2cLr_s1HvKe-AnFo6tVXxhXC7xDmtkTswfbJtvwUyavmHVtX1ieFuvC5vZwi4XvpWwC0ZiIsXOJfLi-6oGNxYCCX-UL_uMuWUIm48FoyXgDqfvZb7w_Tgvq3AvwIZGmoPhT16cCL8nEbp6Qw_cjvh5Qa4jejjfKboBWIYIwTLiVASxvv1KcYc6IVjxGlTFUFc2amWQz9vZjbwgpsojcI1_M98b62JEdiphMFeU2CrbIxkRr">
+</div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<section class="flex-1 overflow-y-auto p-margin-page bg-surface-container-low/30 relative">
+<!-- Page Header & Filters -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-stack-lg">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Terminals Overview</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Monitoring 18 assets across the facility network</p>
+</div>
+<div class="flex items-center gap-2 bg-white p-1 rounded-xl shadow-sm border border-outline-variant/50">
+<button class="px-4 py-2 rounded-lg bg-primary text-white font-label-md transition-all">All</button>
+<button class="px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low font-label-md transition-all">Active</button>
+<button class="px-4 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low font-label-md transition-all">Maintenance</button>
+<div class="w-[1px] h-6 bg-outline-variant mx-1"></div>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Bento Grid Layout for Terminals -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
+<!-- High Priority Card -->
+<div class="lg:col-span-2 xl:col-span-2 row-span-1 bg-white rounded-xl border border-outline-variant p-card-padding flex flex-col gap-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4">
+<span class="flex items-center gap-1 bg-error-container text-on-error-container px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span> Critical
+                             </span>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-14 h-14 rounded-2xl bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="precision_manufacturing">precision_manufacturing</span>
+</div>
+<div>
+<h3 class="font-title-lg text-title-lg">T-ALPHA-01</h3>
+<p class="text-body-sm text-on-surface-variant">Primary Logistics Hub - East Wing</p>
+</div>
+</div>
+<div class="flex-1 mt-2">
+<div class="flex justify-between items-end mb-2">
+<span class="text-label-md text-on-surface-variant">Health Score</span>
+<span class="font-data-num-lg text-data-num-lg text-error">42%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full transition-all duration-1000 w-[42%]"></div>
+</div>
+</div>
+<div class="flex justify-between items-center pt-4 border-t border-outline-variant mt-2">
+<div class="flex -space-x-2">
+<img alt="Tech 1" class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPvXClbHAuR6f2VWHLIYIhO7_GK1HKlgysQ_gvo4WWtUUiCDxzcFvUeEj0YTVnap_NqDlNX1mDqRCWxNlaMgHO82dU33HlP95LVfufcBhi2RDGd1V1Q9pOhNLcrCuqSmA_42k0OG1dHq5c8rmUczHyk6naQgTTPQwR5HtzGZrXuON27J_nqKcqE7_o6HE5BTCDprXWc3DnKuA7N8BIjh1Yl6FTyEohYrAU3UAkkPpRyWfPgUneBoLgpSXu_gsPsH7YyCkUizMGwgC8">
+<img alt="Tech 2" class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKGNjmlOpS2TkirJUwPejBzKhZzE_XwSGw443v_DzNMPPljRm7b8X-m5sOsGtCMlVQDMrzxJn44B_KsNiDtQFpRZUY6GHfRL_ZMWLy_8yckvnM796QURp38kvggBT80hWzRDvHtWjjCTTJZeLTHogEPW7S8os7ruIL0_efxOws1GObf1hEqu3Ci7muM94gc3ChBxNyHlJlVWDjqrnATYm-wndPFdrKrSRb1HrSWYEh5iuH7VI-AZDP37y5vfVJ6IKhgtay_kA2wWom">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-highest flex items-center justify-center text-[10px] font-bold">+2</div>
+</div>
+<button class="bg-primary px-4 py-2 rounded-lg text-white font-label-md flex items-center gap-2 hover:bg-primary-container transition-colors">
+                                View Diagnostics <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Regular Terminal Cards (Looping logic simulated) -->
+<!-- Terminal 2 -->
+<div class="bg-white rounded-xl border border-outline-variant p-stack-md flex flex-col gap-3 shadow-sm hover:shadow-md transition-all group">
+<div class="flex justify-between items-start">
+<span class="flex items-center gap-1 bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-tight">
+<span class="w-1 h-1 rounded-full bg-secondary"></span> Active
+                            </span>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">T-BETA-02</h4>
+<p class="text-[11px] text-on-surface-variant">West Concourse - Gate 14</p>
+</div>
+<div class="mt-2">
+<div class="flex justify-between items-center mb-1">
+<span class="text-[10px] opacity-70">Health Score</span>
+<span class="text-xs font-bold text-secondary">98%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full">
+<div class="h-full bg-secondary rounded-full w-[98%]"></div>
+</div>
+</div>
+<div class="mt-auto flex items-center gap-2 text-[10px] text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span> Main Floor
+                        </div>
+</div>
+<!-- Terminal 3 -->
+<div class="bg-white rounded-xl border border-outline-variant p-stack-md flex flex-col gap-3 shadow-sm hover:shadow-md transition-all group">
+<div class="flex justify-between items-start">
+<span class="flex items-center gap-1 bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-tight">
+<span class="w-1 h-1 rounded-full bg-outline"></span> Maintenance
+                            </span>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">T-GAMMA-03</h4>
+<p class="text-[11px] text-on-surface-variant">Cargo Zone 4B</p>
+</div>
+<div class="mt-2 opacity-50">
+<div class="flex justify-between items-center mb-1">
+<span class="text-[10px]">Service Lock</span>
+<span class="text-xs font-bold">-- %</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full border border-dashed border-outline-variant"></div>
+</div>
+<div class="mt-auto flex items-center gap-2 text-[10px] text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span> Scheduled: 14:00
+                        </div>
+</div>
+<!-- Additional Terminals Grid Items -->
+<!-- Row 2 -->
+<div class="bg-white rounded-xl border border-outline-variant p-stack-md flex flex-col gap-3 shadow-sm hover:shadow-md transition-all">
+<div class="flex justify-between items-start">
+<span class="flex items-center gap-1 bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-tight">
+<span class="w-1 h-1 rounded-full bg-secondary"></span> Active
+                            </span>
+</div>
+<h4 class="font-bold">T-DELTA-04</h4>
+<p class="text-[11px] text-on-surface-variant">Arrivals Lounge</p>
+<div class="mt-2">
+<div class="flex justify-between items-center mb-1"><span class="text-[10px]">Health</span><span class="text-xs font-bold text-secondary">92%</span></div>
+<div class="w-full h-1.5 bg-surface-container rounded-full"><div class="h-full bg-secondary rounded-full w-[92%]"></div></div>
+</div>
+</div>
+<div class="bg-white rounded-xl border border-outline-variant p-stack-md flex flex-col gap-3 shadow-sm hover:shadow-md transition-all">
+<div class="flex justify-between items-start">
+<span class="flex items-center gap-1 bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-tight">
+<span class="w-1 h-1 rounded-full bg-secondary"></span> Active
+                            </span>
+</div>
+<h4 class="font-bold">T-EPSILON-05</h4>
+<p class="text-[11px] text-on-surface-variant">Security Checkpoint C</p>
+<div class="mt-2">
+<div class="flex justify-between items-center mb-1"><span class="text-[10px]">Health</span><span class="text-xs font-bold text-secondary">88%</span></div>
+<div class="w-full h-1.5 bg-surface-container rounded-full"><div class="h-full bg-secondary rounded-full w-[88%]"></div></div>
+</div>
+</div>
+<div class="bg-white rounded-xl border border-outline-variant p-stack-md flex flex-col gap-3 shadow-sm hover:shadow-md transition-all border-l-4 border-l-tertiary">
+<div class="flex justify-between items-start">
+<span class="flex items-center gap-1 bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-tight">
+<span class="w-1 h-1 rounded-full bg-tertiary"></span> Warning
+                            </span>
+</div>
+<h4 class="font-bold">T-ZETA-06</h4>
+<p class="text-[11px] text-on-surface-variant">International Terminal B</p>
+<div class="mt-2">
+<div class="flex justify-between items-center mb-1"><span class="text-[10px]">Health</span><span class="text-xs font-bold text-tertiary">64%</span></div>
+<div class="w-full h-1.5 bg-surface-container rounded-full"><div class="h-full bg-tertiary rounded-full w-[64%]"></div></div>
+</div>
+</div>
+<div class="bg-white rounded-xl border border-outline-variant p-stack-md flex flex-col gap-3 shadow-sm hover:shadow-md transition-all">
+<div class="flex justify-between items-start">
+<span class="flex items-center gap-1 bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-tight">
+<span class="w-1 h-1 rounded-full bg-secondary"></span> Active
+                            </span>
+</div>
+<h4 class="font-bold">T-ETA-07</h4>
+<p class="text-[11px] text-on-surface-variant">VIP Terminal South</p>
+<div class="mt-2">
+<div class="flex justify-between items-center mb-1"><span class="text-[10px]">Health</span><span class="text-xs font-bold text-secondary">99%</span></div>
+<div class="w-full h-1.5 bg-surface-container rounded-full"><div class="h-full bg-secondary rounded-full w-[99%]"></div></div>
+</div>
+</div>
+<!-- Visual Divider/Section for lower stats -->
+<div class="col-span-full py-4 flex items-center gap-4">
+<div class="h-[1px] flex-1 bg-outline-variant/30"></div>
+<span class="text-label-md font-bold text-on-surface-variant opacity-40 uppercase tracking-widest">Regional Cluster - North</span>
+<div class="h-[1px] flex-1 bg-outline-variant/30"></div>
+</div>
+<!-- Row 3 -->
+<div class="bg-white rounded-xl border border-outline-variant p-stack-md flex flex-col gap-3 shadow-sm hover:shadow-md transition-all">
+<h4 class="font-bold">T-THETA-08</h4>
+<p class="text-[11px] text-on-surface-variant">Parking Deck 1</p>
+<div class="mt-2">
+<div class="flex justify-between items-center mb-1"><span class="text-[10px]">Health</span><span class="text-xs font-bold text-secondary">95%</span></div>
+<div class="w-full h-1.5 bg-surface-container rounded-full"><div class="h-full bg-secondary rounded-full w-[95%]"></div></div>
+</div>
+<div class="flex items-center gap-1 text-[9px] text-on-surface-variant bg-surface-container-low p-1 rounded">
+<span class="material-symbols-outlined text-[12px]" data-icon="cloud_done">cloud_done</span> Online
+                        </div>
+</div>
+<div class="bg-white rounded-xl border border-outline-variant p-stack-md flex flex-col gap-3 shadow-sm hover:shadow-md transition-all">
+<h4 class="font-bold">T-IOTA-09</h4>
+<p class="text-[11px] text-on-surface-variant">Baggage Claim 5</p>
+<div class="mt-2">
+<div class="flex justify-between items-center mb-1"><span class="text-[10px]">Health</span><span class="text-xs font-bold text-secondary">91%</span></div>
+<div class="w-full h-1.5 bg-surface-container rounded-full"><div class="h-full bg-secondary rounded-full w-[91%]"></div></div>
+</div>
+<div class="flex items-center gap-1 text-[9px] text-on-surface-variant bg-surface-container-low p-1 rounded">
+<span class="material-symbols-outlined text-[12px]" data-icon="cloud_done">cloud_done</span> Online
+                        </div>
+</div>
+<div class="bg-white rounded-xl border border-outline-variant p-stack-md flex flex-col gap-3 shadow-sm hover:shadow-md transition-all">
+<h4 class="font-bold">T-KAPPA-10</h4>
+<p class="text-[11px] text-on-surface-variant">Maintenance Bay 2</p>
+<div class="mt-2">
+<div class="flex justify-between items-center mb-1"><span class="text-[10px]">Health</span><span class="text-xs font-bold text-secondary">94%</span></div>
+<div class="w-full h-1.5 bg-surface-container rounded-full"><div class="h-full bg-secondary rounded-full w-[94%]"></div></div>
+</div>
+<div class="flex items-center gap-1 text-[9px] text-on-surface-variant bg-surface-container-low p-1 rounded">
+<span class="material-symbols-outlined text-[12px]" data-icon="cloud_done">cloud_done</span> Online
+                        </div>
+</div>
+<div class="bg-white rounded-xl border border-outline-variant p-stack-md flex flex-col gap-3 shadow-sm hover:shadow-md transition-all">
+<h4 class="font-bold">T-LAMBDA-11</h4>
+<p class="text-[11px] text-on-surface-variant">Employee Entrance</p>
+<div class="mt-2">
+<div class="flex justify-between items-center mb-1"><span class="text-[10px]">Health</span><span class="text-xs font-bold text-secondary">97%</span></div>
+<div class="w-full h-1.5 bg-surface-container rounded-full"><div class="h-full bg-secondary rounded-full w-[97%]"></div></div>
+</div>
+<div class="flex items-center gap-1 text-[9px] text-on-surface-variant bg-surface-container-low p-1 rounded">
+<span class="material-symbols-outlined text-[12px]" data-icon="cloud_done">cloud_done</span> Online
+                        </div>
+</div>
+<!-- Quick View Mini Cards for remaining -->
+<div class="col-span-full grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+<div class="p-4 border border-outline-variant rounded-xl bg-surface-container-lowest flex flex-col items-center justify-center gap-1 hover:border-primary transition-all cursor-pointer">
+<span class="text-xs font-bold">T-MU-12</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<div class="p-4 border border-outline-variant rounded-xl bg-surface-container-lowest flex flex-col items-center justify-center gap-1 hover:border-primary transition-all cursor-pointer">
+<span class="text-xs font-bold">T-NU-13</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<div class="p-4 border border-outline-variant rounded-xl bg-surface-container-lowest flex flex-col items-center justify-center gap-1 hover:border-primary transition-all cursor-pointer">
+<span class="text-xs font-bold">T-XI-14</span>
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+</div>
+<div class="p-4 border border-outline-variant rounded-xl bg-surface-container-lowest flex flex-col items-center justify-center gap-1 hover:border-primary transition-all cursor-pointer">
+<span class="text-xs font-bold">T-OM-15</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<div class="p-4 border border-outline-variant rounded-xl bg-surface-container-lowest flex flex-col items-center justify-center gap-1 hover:border-primary transition-all cursor-pointer">
+<span class="text-xs font-bold">T-PI-16</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<div class="p-4 border border-outline-variant rounded-xl bg-surface-container-lowest flex flex-col items-center justify-center gap-1 hover:border-primary transition-all cursor-pointer">
+<span class="text-xs font-bold">T-RH-17</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<div class="p-4 border border-outline-variant rounded-xl bg-surface-container-lowest flex flex-col items-center justify-center gap-1 hover:border-primary transition-all cursor-pointer">
+<span class="text-xs font-bold">T-SI-18</span>
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+</div>
+</div>
+</div>
+<!-- Floating Bottom Panel for Map/Cluster View Toggle -->
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 flex items-center bg-inverse-surface text-inverse-on-surface rounded-full px-6 py-3 shadow-2xl z-50 gap-4">
+<button class="flex items-center gap-2 font-label-md hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span> Grid
+                    </button>
+<div class="w-[1px] h-4 bg-white/20"></div>
+<button class="flex items-center gap-2 font-label-md opacity-60 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="map">map</span> Map View
+                    </button>
+<div class="w-[1px] h-4 bg-white/20"></div>
+<button class="flex items-center gap-2 font-label-md opacity-60 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="hub">hub</span> Network Hub
+                    </button>
+</div>
+</section>
+</main>
+<!-- Contextual Stats Overlay (Hidden on Mobile) -->
+<div class="fixed right-6 top-24 w-72 pointer-events-none hidden xl:flex flex-col gap-4">
+<div class="bg-white/80 backdrop-blur-md p-4 rounded-2xl border border-outline-variant/30 shadow-lg pointer-events-auto">
+<h5 class="text-xs font-bold text-primary mb-3 flex items-center justify-between">
+                    System Health
+                    <span class="material-symbols-outlined text-sm" data-icon="show_chart">show_chart</span>
+</h5>
+<div class="flex items-end justify-between gap-1 h-12">
+<div class="w-full bg-primary/20 rounded-t h-[60%]"></div>
+<div class="w-full bg-primary/40 rounded-t h-[85%]"></div>
+<div class="w-full bg-primary/20 rounded-t h-[45%]"></div>
+<div class="w-full bg-primary/60 rounded-t h-[92%]"></div>
+<div class="w-full bg-primary/30 rounded-t h-[70%]"></div>
+<div class="w-full bg-primary/50 rounded-t h-[80%]"></div>
+<div class="w-full bg-primary rounded-t h-[98%]"></div>
+</div>
+<div class="mt-3 flex justify-between">
+<div class="flex flex-col">
+<span class="text-[10px] text-on-surface-variant">Uptime</span>
+<span class="text-sm font-bold">99.98%</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="text-[10px] text-on-surface-variant">Latency</span>
+<span class="text-sm font-bold">14ms</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+        // Simple micro-interactions
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.classList.add('scale-[0.98]', 'opacity-80');
+            });
+            el.addEventListener('mouseup', () => {
+                el.classList.remove('scale-[0.98]', 'opacity-80');
+            });
+            el.addEventListener('mouseleave', () => {
+                el.classList.remove('scale-[0.98]', 'opacity-80');
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('max-w-xl');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('max-w-xl');
+        });
+    </script>
+</body></html>

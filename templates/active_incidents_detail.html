@@ -1,0 +1,590 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Incidents Monitoring | AeroMetric Insight</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .incident-card-critical {
+            background: linear-gradient(135deg, #ffffff 0%, #fff5f5 100%);
+            border-left: 4px solid #ba1a1a;
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(186, 26, 26, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(186, 26, 26, 0); }
+        }
+        .pulse-critical {
+            animation: pulse-red 2s infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#6add83",
+                        "primary-container": "#0062e6",
+                        "tertiary-fixed": "#ffdadb",
+                        "surface": "#f8f9ff",
+                        "secondary": "#006e2e",
+                        "primary": "#004cb5",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed": "#002109",
+                        "surface-tint": "#0057ce",
+                        "surface-bright": "#f8f9ff",
+                        "on-background": "#0b1c30",
+                        "primary-fixed-dim": "#b1c5ff",
+                        "inverse-primary": "#b1c5ff",
+                        "primary-fixed": "#dae2ff",
+                        "outline-variant": "#c2c6d7",
+                        "on-surface": "#0b1c30",
+                        "on-tertiary-fixed": "#40000d",
+                        "on-tertiary-container": "#ffe5e6",
+                        "on-primary-fixed-variant": "#00419e",
+                        "on-error-container": "#93000a",
+                        "on-surface-variant": "#424654",
+                        "on-primary-fixed": "#001946",
+                        "secondary-fixed": "#87fb9c",
+                        "surface-container-high": "#dce9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary-fixed-dim": "#ffb2b7",
+                        "on-secondary-fixed-variant": "#005321",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-container": "#cd1f45",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#eff4ff",
+                        "background": "#f8f9ff",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#87fb9c",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-primary-container": "#e6ebff",
+                        "on-tertiary-fixed-variant": "#92002a",
+                        "tertiary": "#a70031",
+                        "on-secondary-container": "#007432",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "outline": "#727786"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "card-padding": "24px",
+                        "margin-page": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"],
+                        "title-lg": ["Plus Jakarta Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-[240px] flex flex-col p-4 gap-2 border-r border-outline-variant bg-surface-container-low z-50">
+<div class="flex flex-col gap-1 px-4 py-6 mb-4">
+<span class="font-title-lg text-title-lg font-black text-primary">AeroMetric</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Management Portal</span>
+</div>
+<nav class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+
+
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span class="font-label-md text-label-md">Terminals</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 bg-surface-container-highest text-primary rounded-lg px-4 py-3 border-l-4 border-primary scale-[0.98]" href="#">
+<span class="material-symbols-outlined fill-icon" data-icon="warning" style="font-variation-settings: &quot;FILL&quot; 1;">warning</span>
+<span class="font-label-md text-label-md">Incidents</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Users</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span class="font-label-md text-label-md">Audit Logs</span>
+</a>
+</nav>
+<div class="mt-auto">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Top Navigation Bar -->
+<header class="ml-[240px] h-16 flex justify-between items-center px-margin-page w-[calc(100%-240px)] bg-surface border-b border-outline-variant fixed top-0 z-40">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-body-sm font-body-md focus:ring-2 focus:ring-primary transition-all" placeholder="Search incidents, assets or teams..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-low transition-colors duration-200 rounded-full relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 hover:bg-surface-container-low transition-colors duration-200 rounded-full">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="font-label-md text-label-md font-bold text-on-surface leading-none">Admin Controller</p>
+<p class="text-[10px] text-on-surface-variant font-medium">Duty Manager - LHR</p>
+</div>
+<img alt="Super Admin Profile Avatar" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgHcjCaqJM2sJmL5Ho2B611yaGkasFp5sHdcuaB4HQwPzvrlok_m_LxJhjuZBwpeL-P7asdxG3AY3EIZGmAGQ5yTJ-HzwTC1dlhaWC3-m6hyly0ayO1OE7vdaYb5mFDf-8I7k79oN7DmdITMax4b00bWwvB2tZpHHhBbkYJr2cige8HnplECV51hEPAMQmjJ7ka7OEVRaBT3_xQrtd4OJH6cgqlUebr85fBQGWB0P7BamVAYD0p8dUksy1pQvn1dzZrNlSDgVGCybf">
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[240px] mt-16 p-margin-page min-h-screen">
+<!-- Dashboard Header -->
+<div class="flex justify-between items-end mb-stack-lg">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-background mb-1">Active Incidents</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Monitoring 8 unresolved system alerts and infrastructure failures.</p>
+</div>
+<div class="flex gap-stack-md">
+<button class="flex items-center gap-2 bg-surface-container-highest text-primary font-bold px-6 py-2.5 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="filter_list">filter_list</span>
+<span class="font-label-md text-label-md">Filter Views</span>
+</button>
+<button class="flex items-center gap-2 bg-primary text-on-primary font-bold px-6 py-2.5 rounded-lg hover:opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+<span class="font-label-md text-label-md">Log Incident</span>
+</button>
+</div>
+</div>
+<!-- Priority Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-stack-lg">
+<div class="bg-surface-container-lowest p-card-padding rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08)] border border-outline-variant flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Critical (P1)</p>
+<p class="text-data-num-lg font-data-num-lg text-error">03</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined pulse-critical fill-icon rounded-full p-2" data-icon="priority_high" style="font-variation-settings: &quot;FILL&quot; 1;">priority_high</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-card-padding rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08)] border border-outline-variant flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Warning (P2)</p>
+<p class="text-data-num-lg font-data-num-lg text-on-tertiary-fixed-variant">02</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-card-padding rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08)] border border-outline-variant flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Minor (P3)</p>
+<p class="text-data-num-lg font-data-num-lg text-secondary">03</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-card-padding rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08)] border border-outline-variant flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Response Time</p>
+<p class="text-data-num-lg font-data-num-lg text-primary">4.2m</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="speed">speed</span>
+</div>
+</div>
+</div>
+<!-- Incident Table Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08)] border border-outline-variant overflow-hidden mb-stack-lg">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h3 class="font-title-lg text-title-lg text-on-surface">Live Incident Feed</h3>
+<div class="flex gap-2">
+<span class="flex items-center gap-1.5 px-3 py-1 bg-white rounded-full border border-outline-variant text-[11px] font-bold text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                        LIVE SYNC
+                    </span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+<th class="px-6 py-4 font-semibold">Incident ID</th>
+<th class="px-6 py-4 font-semibold">Priority</th>
+<th class="px-6 py-4 font-semibold">Description &amp; Location</th>
+<th class="px-6 py-4 font-semibold">Assigned Team</th>
+<th class="px-6 py-4 font-semibold">Time Elapsed</th>
+<th class="px-6 py-4 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Incident 1 - CRITICAL -->
+<tr class="incident-card-critical hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<span class="font-bold text-on-surface">#INC-4921</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded bg-error text-on-error font-bold text-[11px]">CRITICAL P1</span>
+</td>
+<td class="px-6 py-5">
+<p class="font-bold text-on-surface">Main Runway Lighting Failure</p>
+<p class="text-body-sm text-on-surface-variant">Sector B-12 / Runway 09R</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded bg-primary-fixed-dim flex items-center justify-center text-primary font-bold text-[10px]">EE</div>
+<span class="font-body-md text-body-sm text-on-surface">Electrical Eng. A</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-error font-bold flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="timer">timer</span> NaN:18:32</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-100 lg:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-surface-container-highest text-primary font-bold px-3 py-1.5 rounded-lg text-label-md hover:bg-primary-container hover:text-on-primary-container transition-all">Acknowledge</button>
+<button class="bg-error text-on-error font-bold px-3 py-1.5 rounded-lg text-label-md hover:bg-on-error-container transition-all">Resolve</button>
+</div>
+</td>
+</tr>
+<!-- Incident 2 - CRITICAL -->
+<tr class="incident-card-critical hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<span class="font-bold text-on-surface">#INC-4922</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded bg-error text-on-error font-bold text-[11px]">CRITICAL P1</span>
+</td>
+<td class="px-6 py-5">
+<p class="font-bold text-on-surface">Baggage System Jam - Belt 4</p>
+<p class="text-body-sm text-on-surface-variant">Terminal 2 Arrivals</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded bg-secondary-fixed flex items-center justify-center text-on-secondary-container font-bold text-[10px]">MT</div>
+<span class="font-body-md text-body-sm text-on-surface">Maintenance Team 2</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-error font-bold flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="timer">timer</span> NaN:26:00</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-100 lg:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-surface-container-highest text-primary font-bold px-3 py-1.5 rounded-lg text-label-md hover:bg-primary-container hover:text-on-primary-container transition-all">Acknowledge</button>
+<button class="bg-error text-on-error font-bold px-3 py-1.5 rounded-lg text-label-md hover:bg-on-error-container transition-all">Resolve</button>
+</div>
+</td>
+</tr>
+<!-- Incident 3 - CRITICAL -->
+<tr class="incident-card-critical hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<span class="font-bold text-on-surface">#INC-4923</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded bg-error text-on-error font-bold text-[11px]">CRITICAL P1</span>
+</td>
+<td class="px-6 py-5">
+<p class="font-bold text-on-surface">Network Hub Connectivity Lost</p>
+<p class="text-body-sm text-on-surface-variant">Air Traffic Control Tower</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded bg-surface-dim flex items-center justify-center text-on-surface font-bold text-[10px]">IT</div>
+<span class="font-body-md text-body-sm text-on-surface">Rapid IT Response</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-error font-bold flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="timer">timer</span> NaN:12:45</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-100 lg:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-surface-container-highest text-primary font-bold px-3 py-1.5 rounded-lg text-label-md hover:bg-primary-container hover:text-on-primary-container transition-all">Acknowledge</button>
+<button class="bg-error text-on-error font-bold px-3 py-1.5 rounded-lg text-label-md hover:bg-on-error-container transition-all">Resolve</button>
+</div>
+</td>
+</tr>
+<!-- Incident 4 - Warning -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<span class="font-bold text-on-surface">#INC-4924</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded bg-tertiary text-on-tertiary font-bold text-[11px]">WARNING P2</span>
+</td>
+<td class="px-6 py-5">
+<p class="font-bold text-on-surface">Escalator Malfunction</p>
+<p class="text-body-sm text-on-surface-variant">Terminal 1 Gate A7</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded bg-secondary-fixed flex items-center justify-center text-on-secondary-container font-bold text-[10px]">MT</div>
+<span class="font-body-md text-body-sm text-on-surface">Maintenance Team 1</span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">
+<span class="font-medium"><span class="material-symbols-outlined text-sm" data-icon="timer">timer</span> NaN:09:12</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-100 lg:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-surface-container-highest text-primary font-bold px-3 py-1.5 rounded-lg text-label-md hover:bg-primary-container hover:text-on-primary-container transition-all">Acknowledge</button>
+<button class="bg-outline text-on-surface font-bold px-3 py-1.5 rounded-lg text-label-md hover:bg-surface-variant transition-all">Resolve</button>
+</div>
+</td>
+</tr>
+<!-- Incident 5 - Warning -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<span class="font-bold text-on-surface">#INC-4925</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded bg-tertiary text-on-tertiary font-bold text-[11px]">WARNING P2</span>
+</td>
+<td class="px-6 py-5">
+<p class="font-bold text-on-surface">Fuel Pump Sensor Calibration</p>
+<p class="text-body-sm text-on-surface-variant">South Hangar Fuel Farm</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded bg-primary-fixed-dim flex items-center justify-center text-primary font-bold text-[10px]">OP</div>
+<span class="font-body-md text-body-sm text-on-surface">Operations Team C</span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">
+<span class="font-medium"><span class="material-symbols-outlined text-sm" data-icon="timer">timer</span> NaN:49:00</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-100 lg:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-surface-container-highest text-primary font-bold px-3 py-1.5 rounded-lg text-label-md hover:bg-primary-container hover:text-on-primary-container transition-all">Acknowledge</button>
+<button class="bg-outline text-on-surface font-bold px-3 py-1.5 rounded-lg text-label-md hover:bg-surface-variant transition-all">Resolve</button>
+</div>
+</td>
+</tr>
+<!-- Incident 6 - Minor -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<span class="font-bold text-on-surface">#INC-4926</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded bg-secondary text-on-secondary font-bold text-[11px]">MINOR P3</span>
+</td>
+<td class="px-6 py-5">
+<p class="font-bold text-on-surface">Information Display Glitch</p>
+<p class="text-body-sm text-on-surface-variant">Terminal 3 Food Court</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded bg-surface-dim flex items-center justify-center text-on-surface font-bold text-[10px]">IT</div>
+<span class="font-body-md text-body-sm text-on-surface">Junior IT Support</span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">
+<span class="font-medium"><span class="material-symbols-outlined text-sm" data-icon="timer">timer</span> NaN:33:50</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-100 lg:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-surface-container-highest text-primary font-bold px-3 py-1.5 rounded-lg text-label-md hover:bg-primary-container hover:text-on-primary-container transition-all">Acknowledge</button>
+<button class="bg-outline text-on-surface font-bold px-3 py-1.5 rounded-lg text-label-md hover:bg-surface-variant transition-all">Resolve</button>
+</div>
+</td>
+</tr>
+<!-- Incident 7 - Minor -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<span class="font-bold text-on-surface">#INC-4927</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded bg-secondary text-on-secondary font-bold text-[11px]">MINOR P3</span>
+</td>
+<td class="px-6 py-5">
+<p class="font-bold text-on-surface">Automated Door Obstruction</p>
+<p class="text-body-sm text-on-surface-variant">Parking Structure North</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded bg-secondary-fixed flex items-center justify-center text-on-secondary-container font-bold text-[10px]">FS</div>
+<span class="font-body-md text-body-sm text-on-surface">Facilities Support</span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">
+<span class="font-medium"><span class="material-symbols-outlined text-sm" data-icon="timer">timer</span> NaN:56:02</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-100 lg:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-surface-container-highest text-primary font-bold px-3 py-1.5 rounded-lg text-label-md hover:bg-primary-container hover:text-on-primary-container transition-all">Acknowledge</button>
+<button class="bg-outline text-on-surface font-bold px-3 py-1.5 rounded-lg text-label-md hover:bg-surface-variant transition-all">Resolve</button>
+</div>
+</td>
+</tr>
+<!-- Incident 8 - Minor -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<span class="font-bold text-on-surface">#INC-4928</span>
+</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded bg-secondary text-on-secondary font-bold text-[11px]">MINOR P3</span>
+</td>
+<td class="px-6 py-5">
+<p class="font-bold text-on-surface">Waste Management Alert</p>
+<p class="text-body-sm text-on-surface-variant">Public Concourse C</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded bg-secondary-fixed flex items-center justify-center text-on-secondary-container font-bold text-[10px]">FS</div>
+<span class="font-body-md text-body-sm text-on-surface">Facilities Support</span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">
+<span class="font-medium"><span class="material-symbols-outlined text-sm" data-icon="timer">timer</span> NaN:16:34</span>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2 opacity-100 lg:opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="bg-surface-container-highest text-primary font-bold px-3 py-1.5 rounded-lg text-label-md hover:bg-primary-container hover:text-on-primary-container transition-all">Acknowledge</button>
+<button class="bg-outline text-on-surface font-bold px-3 py-1.5 rounded-lg text-label-md hover:bg-surface-variant transition-all">Resolve</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer/Pagination -->
+<div class="px-6 py-4 bg-surface-container-low flex justify-between items-center border-t border-outline-variant">
+<p class="font-label-md text-label-md text-on-surface-variant">Showing 8 of 8 active incidents</p>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-white disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-white disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Asymmetric Visual/Map Row -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Mini Map Card -->
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08)] border border-outline-variant overflow-hidden h-[300px] relative group">
+<div class="absolute top-4 left-4 z-10 bg-white/90 backdrop-blur-md px-4 py-2 rounded-lg border border-outline-variant shadow-sm">
+<p class="font-bold text-label-md text-on-surface">Incident Hotspots</p>
+<p class="text-[10px] text-on-surface-variant">Real-time terminal overlay</p>
+</div>
+<div class="w-full h-full grayscale-[0.5] contrast-[1.2]">
+<img class="w-full h-full object-cover" data-alt="A highly detailed 3D isometric architectural floor plan of a modern airport terminal. The map features subtle cool blue and grey tones, with three prominent glowing red pulse points indicating active high-priority incidents in the terminal wings. The lighting is clean and cinematic, emphasizing technical precision and real-time monitoring efficiency within a professional aerospace management interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoeiQYspUqCw8mRlRTqbeFSUokAdx5ovPcOJFdRphBwFTnEmn80KlVMZ6m5mAmNcf5qbtk1PXzA_5g-iZKyMdTtsLMzPFm1aJFWqFmOjJv0HeYEeD0Mi7WVj80_FlTeqo4SizAM7obELCStTLux0ku6384DlZis063N5vCyesqi1eZaZcK9bqwoFDI_CK8ikMohWz4DatbwMTpjKSgJymOd1T_HhsC6AGuuC8NhhMEIuV6CEzlW3Nwibj2kTYtmsiAL6zwoyAUyOq3">
+</div>
+<div class="absolute bottom-4 right-4 z-10 flex flex-col gap-2">
+<button class="bg-primary text-on-primary p-2 rounded-full shadow-lg hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+<button class="bg-primary text-on-primary p-2 rounded-full shadow-lg hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+</div>
+</div>
+<!-- Shift Summary Card -->
+<div class="bg-primary text-on-primary p-card-padding rounded-xl shadow-[0_4px_20px_-4px_rgba(0,10,50,0.2)] flex flex-col justify-between relative overflow-hidden">
+<div class="relative z-10">
+<p class="font-label-md text-label-md opacity-80 mb-2">Shift Performance</p>
+<h3 class="font-headline-md text-headline-md font-extrabold mb-stack-md leading-tight">Critical Incidents Resolved: <span class="text-secondary-fixed">14</span></h3>
+<p class="font-body-md text-body-sm opacity-90 mb-4">You are currently 12% faster in resolving P1 alerts compared to the monthly average.</p>
+</div>
+<div class="relative z-10 bg-white/10 backdrop-blur-sm p-4 rounded-lg border border-white/20">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md">Current Capacity</span>
+<span class="font-bold text-label-md">84%</span>
+</div>
+<div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+<div class="bg-secondary-fixed h-full w-[84%]"></div>
+</div>
+</div>
+<!-- Abstract Background Pattern -->
+<div class="absolute top-[-20%] right-[-10%] w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-32 h-32 bg-secondary-fixed/10 rounded-full blur-2xl"></div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interaction for Acknowledge/Resolve buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (this.innerText === 'Acknowledge') {
+                    const row = this.closest('tr');
+                    row.style.opacity = '0.7';
+                    this.innerHTML = '<span class="material-symbols-outlined text-sm mr-1">check</span> Done';
+                    this.classList.add('bg-secondary-container', 'text-on-secondary-container');
+                    this.disabled = true;
+                }
+                if (this.innerText === 'Resolve') {
+                    const row = this.closest('tr');
+                    row.classList.add('transition-all', 'duration-500', 'translate-x-full', 'opacity-0');
+                    setTimeout(() => {
+                        row.remove();
+                    }, 500);
+                }
+            });
+        });
+
+        // Dynamic timer logic for elapsed time (simulation)
+        setInterval(() => {
+            document.querySelectorAll('td:nth-child(5) span').forEach(timer => {
+                let parts = timer.innerText.split(':');
+                if (parts.length === 3) {
+                    let h = parseInt(parts[0]);
+                    let m = parseInt(parts[1]);
+                    let s = parseInt(parts[2]);
+                    
+                    s++;
+                    if (s >= 60) { s = 0; m++; }
+                    if (m >= 60) { m = 0; h++; }
+                    
+                    timer.innerHTML = `<span class="material-symbols-outlined text-sm" data-icon="timer">timer</span> ${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                }
+            });
+        }, 1000);
+    </script>
+
+
+</body></html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Settings | AeroMetric Insight</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#0057ce",
+                    "tertiary-fixed": "#ffdadb",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#001946",
+                    "outline-variant": "#c2c6d7",
+                    "on-primary-fixed-variant": "#00419e",
+                    "surface": "#f8f9ff",
+                    "on-secondary-container": "#007432",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#ffe5e6",
+                    "surface-container-highest": "#d3e4fe",
+                    "secondary-fixed-dim": "#6add83",
+                    "primary-container": "#0062e6",
+                    "primary-fixed-dim": "#b1c5ff",
+                    "on-surface": "#0b1c30",
+                    "secondary-fixed": "#87fb9c",
+                    "error": "#ba1a1a",
+                    "surface-container": "#e5eeff",
+                    "on-primary-container": "#e6ebff",
+                    "background": "#f8f9ff",
+                    "surface-container-high": "#dce9ff",
+                    "on-secondary-fixed-variant": "#005321",
+                    "tertiary": "#a70031",
+                    "primary": "#004cb5",
+                    "surface-container-low": "#eff4ff",
+                    "on-surface-variant": "#424654",
+                    "outline": "#727786",
+                    "on-tertiary-fixed-variant": "#92002a",
+                    "inverse-on-surface": "#eaf1ff",
+                    "primary-fixed": "#dae2ff",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#cd1f45",
+                    "surface-bright": "#f8f9ff",
+                    "secondary": "#006e2e",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#cbdbf5",
+                    "on-secondary-fixed": "#002109",
+                    "secondary-container": "#87fb9c",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#d3e4fe",
+                    "tertiary-fixed-dim": "#ffb2b7",
+                    "inverse-surface": "#213145",
+                    "on-background": "#0b1c30",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#40000d",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#b1c5ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "stack-lg": "32px",
+                    "margin-page": "32px",
+                    "container-max": "1440px",
+                    "stack-md": "16px",
+                    "gutter": "24px",
+                    "card-padding": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "title-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "data-num-lg": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-sm": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "data-num-lg": ["36px", {"lineHeight": "1", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 gap-2 border-r border-outline-variant bg-surface-container-low w-[240px] flex-shrink-0 z-50">
+<div class="flex flex-col mb-8 px-4">
+<span class="font-title-lg text-title-lg font-black text-primary">AeroMetric</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Management Portal</span>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span class="font-label-md text-label-md">Terminals</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="font-label-md text-label-md">Incidents</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Users</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span class="font-label-md text-label-md">Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 bg-surface-container-highest text-primary rounded-lg px-4 py-3 border-l-4 border-primary scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: &quot;FILL&quot; 1;">settings</span>
+<span class="font-label-md text-label-md font-bold">Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-surface-container rounded-xl flex items-center gap-3">
+<img alt="Admin" class="w-10 h-10 rounded-full border-2 border-white shadow-sm" data-alt="A professional close-up portrait of a senior system administrator for a modern aviation tech company. The lighting is crisp and soft, emphasizing expertise and authority within a clean, high-tech corporate environment. The background is slightly blurred, showing hints of a data center with cool blue and green status lights. The overall aesthetic is minimalist, sleek, and highly reliable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBf3_RZJFjahNb7ipVXUM_MwnP6MY5Tnrdr8lFz8sSPXlr0qVcSae5-hQ-Q0ZZBOxHO-4lUq8lDziO1bLfRZv56T96C3toc2SQzB65h8jJWEoDBsJg3hKVXlhQY7IYTmNFJ1CW9h6J7VgnHLjWWoUpeZKDBj3RWmLoPj5PAt9RCZuACjuDeZAgP-jRkxMI4AADkni9rbPt82nQytQY1CKAXCPKW7_wB2Q9QpWG_CVXgliOMIektPdVBpyJ5BN7PBP-6L-ItaU2guAze">
+<div class="flex flex-col overflow-hidden">
+<span class="font-label-md text-label-md font-bold truncate">Super Admin</span>
+<span class="text-[10px] text-on-surface-variant truncate">ID: AM-4029-X</span>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-[240px] flex-1 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="w-full h-16 flex justify-between items-center px-margin-page bg-surface border-b border-outline-variant sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Settings</h1>
+<div class="h-6 w-[1px] bg-outline-variant mx-2"></div>
+<div class="flex items-center bg-surface-container-low px-4 py-1.5 rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-outline mr-2 text-[20px]" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm p-0 w-48" placeholder="Search settings..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-low transition-colors duration-200 rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low transition-colors duration-200 rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="help_outline">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Super Admin Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNCkmdzRBGGJ5k1u58SMhEcJ3EnoAhuxomgQ6DkkdCngzHMqwupNiZ68RZhrGWbnB6uPij2GE1pb-r7Kea_d1IprNEL9OGfsobtiAdWGMJoPGum5-CkSxsm-zIarWxd108fWjXcbwX4B1P9DjZR89UqOe2pKwycXCENCPQTftBEbE62ChCi6vlSkERFW6KBT_nnGYXfypRYZs--iFxt3-BOb6TqSwnc4jzSKJ9XC0zZx9MHzCOmaUgM7OYW0n0cWmXy1ELOljDE3CF">
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-stack-lg max-w-[1200px] mx-auto w-full animate-in fade-in duration-700">
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Profile Section -->
+<section class="col-span-12 lg:col-span-4 flex flex-col gap-gutter">
+<div class="glass-card rounded-xl p-card-padding shadow-sm">
+<div class="flex items-center gap-4 mb-6">
+<div class="relative">
+<img alt="Profile" class="w-20 h-20 rounded-full border-4 border-surface-container-highest shadow-md" data-alt="A clean, high-resolution profile picture placeholder for a professional user interface. The avatar shows a stylized, minimalist representation of a person with a friendly but professional demeanor. The background is a soft gradient of aviation blue and slate grey. The lighting is even and bright, maintaining a corporate yet modern and approachable aesthetic suited for a management portal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDY9u9jyh7jrv-1Ys95tJ91IsVNZkig5M6AYSRSUjDxoheHMz_FTjRWYkFkrYwEQQPufzdlJmWQC7uyHgmx3iSoO2eEf3n3al9q34_mPX1v9iIaUc3PoVzbFGwCvCp5NxvLkoen8NubjLTanhvqmIDd4cKePj_Gb_6gZhx2JXpmfH-2Ps6LvZnPLJwzIDqfqX6GmGJd4Ze12q8EZnL6EBLsmx8JXT5YClk4-9jpD-aIhi45ALJkWfXKjvWeoaayxR7-zxGJvbJxt8_z">
+<button class="absolute bottom-0 right-0 bg-primary text-white p-1.5 rounded-full shadow-lg hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[16px]" data-icon="edit">edit</span>
+</button>
+</div>
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Alex Thompson</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">System Administrator</p>
+<span class="inline-block mt-2 px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded font-label-md text-label-md">Verified Personnel</span>
+</div>
+</div>
+<form class="space-y-4">
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-outline">Full Name</label>
+<input class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-primary font-body-md text-body-md" type="text" value="Alex Thompson">
+</div>
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-outline">Email Address</label>
+<input class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-primary font-body-md text-body-md" type="email" value="alex.thompson@aerometric.com">
+</div>
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-outline">Department</label>
+<select class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-primary font-body-md text-body-md">
+<option>Operations Control Center</option>
+<option>IT Infrastructure</option>
+<option>Facility Management</option>
+</select>
+</div>
+<button class="w-full bg-primary text-on-primary py-2.5 rounded-lg font-title-lg text-title-lg hover:opacity-90 transition-all active:scale-[0.98]" type="button">Save Profile</button>
+</form>
+</div>
+<!-- Security Card -->
+
+</section>
+<!-- System Config & Notifications -->
+<section class="col-span-12 lg:col-span-8 flex flex-col gap-gutter">
+<!-- System Thresholds -->
+<div class="glass-card rounded-xl p-card-padding shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="tune">tune</span>
+<h3 class="font-title-lg text-title-lg">System Configurations</h3>
+</div>
+<span class="text-xs text-outline italic">Last sync: 02m ago</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-4">
+<h4 class="font-label-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider">Alert Thresholds</h4>
+<div class="space-y-3">
+<div class="space-y-1">
+<div class="flex justify-between font-label-md text-label-md">
+<span class="">Critical Congestion</span>
+<span class="text-primary font-bold">85%</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary" type="range">
+</div>
+<div class="space-y-1">
+<div class="flex justify-between font-label-md text-label-md">
+<span class="">Hardware Heat Map Warning</span>
+<span class="text-secondary font-bold">42°C</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-secondary" type="range">
+</div>
+<div class="space-y-1">
+<div class="flex justify-between font-label-md text-label-md">
+<span class="">Response Time SLA</span>
+<span class="text-tertiary font-bold">350ms</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-tertiary" type="range">
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider">Operational Mode</h4>
+<div class="grid grid-cols-1 gap-2">
+<label class="flex items-center p-3 border border-primary bg-primary-container/10 rounded-lg cursor-pointer">
+<input checked="" class="text-primary focus:ring-primary mr-3" name="mode" type="radio">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-primary">Standard Optimization</span>
+<span class="text-[11px] text-on-surface-variant">Balanced resource allocation and monitoring.</span>
+</div>
+</label>
+<label class="flex items-center p-3 border border-outline-variant hover:border-primary rounded-lg cursor-pointer transition-colors">
+<input class="text-primary focus:ring-primary mr-3" name="mode" type="radio">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold">High Density Response</span>
+<span class="text-[11px] text-on-surface-variant">Increased polling frequency for peak traffic.</span>
+</div>
+</label>
+<label class="flex items-center p-3 border border-outline-variant hover:border-primary rounded-lg cursor-pointer transition-colors">
+<input class="text-primary focus:ring-primary mr-3" name="mode" type="radio">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold">Energy Conservation</span>
+<span class="text-[11px] text-on-surface-variant">Reduced sensor reporting for low-traffic hours.</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- Notification Preferences -->
+<div class="glass-card rounded-xl p-card-padding shadow-sm">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="notifications_active">notifications_active</span>
+<h3 class="font-title-lg text-title-lg">Notification Preferences</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="border-b border-outline-variant">
+<tr>
+<th class="pb-3 font-label-md text-label-md text-outline">Category</th>
+<th class="pb-3 font-label-md text-label-md text-outline text-center">In-App</th>
+<th class="pb-3 font-label-md text-label-md text-outline text-center">Email</th>
+<th class="pb-3 font-label-md text-label-md text-outline text-center">SMS / Push</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<tr>
+<td class="py-4">
+<p class="font-label-md text-label-md font-bold">Critical Incidents</p>
+<p class="text-[11px] text-on-surface-variant">Hardware failure, Security breaches</p>
+</td>
+<td class="py-4 text-center">
+<input checked="" class="rounded text-primary focus:ring-primary" type="checkbox">
+</td>
+<td class="py-4 text-center">
+<input checked="" class="rounded text-primary focus:ring-primary" type="checkbox">
+</td>
+<td class="py-4 text-center">
+<input checked="" class="rounded text-primary focus:ring-primary" type="checkbox">
+</td>
+</tr>
+<tr>
+<td class="py-4">
+<p class="font-label-md text-label-md font-bold">Performance Reports</p>
+<p class="text-[11px] text-on-surface-variant">Daily summaries and weekly analytics</p>
+</td>
+<td class="py-4 text-center">
+<input checked="" class="rounded text-primary focus:ring-primary" type="checkbox">
+</td>
+<td class="py-4 text-center">
+<input checked="" class="rounded text-primary focus:ring-primary" type="checkbox">
+</td>
+<td class="py-4 text-center">
+<input class="rounded text-primary focus:ring-primary" type="checkbox">
+</td>
+</tr>
+<tr>
+<td class="py-4">
+<p class="font-label-md text-label-md font-bold">System Maintenance</p>
+<p class="text-[11px] text-on-surface-variant">Scheduled downtime and updates</p>
+</td>
+<td class="py-4 text-center">
+<input checked="" class="rounded text-primary focus:ring-primary" type="checkbox">
+</td>
+<td class="py-4 text-center">
+<input class="rounded text-primary focus:ring-primary" type="checkbox">
+</td>
+<td class="py-4 text-center">
+<input class="rounded text-primary focus:ring-primary" type="checkbox">
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Audit Log Preview -->
+<section class="col-span-12">
+<div class="glass-card rounded-xl p-card-padding shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-title-lg text-title-lg">Recent Administrative Actions</h3>
+<button class="text-primary font-label-md text-label-md font-bold flex items-center gap-1">
+                                View Full Audit Log
+                                <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="flex items-start gap-3 p-3 bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-secondary bg-secondary-container p-2 rounded-full text-[20px]" data-icon="settings_suggest">settings_suggest</span>
+<div>
+<p class="font-label-md text-label-md font-bold">Threshold Modified</p>
+<p class="text-[11px] text-on-surface-variant">Changed 'Critical Congestion' from 80% to 85%</p>
+<p class="text-[10px] text-outline mt-1">Today, 10:45 AM</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-primary bg-primary-container/20 p-2 rounded-full text-[20px]" data-icon="person_add">person_add</span>
+<div>
+<p class="font-label-md text-label-md font-bold">New User Invited</p>
+<p class="text-[11px] text-on-surface-variant">Sarah Jenkins (Level 2 Technician)</p>
+<p class="text-[10px] text-outline mt-1">Yesterday, 4:12 PM</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-tertiary bg-tertiary-fixed p-2 rounded-full text-[20px]" data-icon="security">security</span>
+<div>
+<p class="font-label-md text-label-md font-bold">Security Rule Update</p>
+<p class="text-[11px] text-on-surface-variant">Forced 2FA for all Administrative roles</p>
+<p class="text-[10px] text-outline mt-1">Oct 24, 09:30 AM</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Footer Info -->
+<footer class="mt-auto px-margin-page py-6 border-t border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<span class="font-label-md text-label-md text-on-surface-variant">© 2024 AeroMetric Insight. Infrastructure OS v4.2.0-stable</span>
+<div class="flex gap-4">
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">System Status</a>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interactions for sliders and toggles
+        document.querySelectorAll('input[type="range"]').forEach(slider => {
+            slider.addEventListener('input', (e) => {
+                const val = e.target.value;
+                const display = e.target.previousElementSibling.querySelector('span:last-child');
+                if(display) {
+                    // Just a visual simulation
+                    display.innerText = val + (display.innerText.includes('%') ? '%' : '');
+                }
+            });
+        });
+
+        // Toggle logic simulation
+        document.querySelectorAll('.w-10.h-5').forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const dot = toggle.querySelector('div');
+                const isOff = toggle.classList.contains('bg-outline');
+                if (isOff) {
+                    toggle.classList.remove('bg-outline');
+                    toggle.classList.add('bg-secondary');
+                    dot.style.left = 'auto';
+                    dot.style.right = '4px';
+                } else {
+                    toggle.classList.remove('bg-secondary');
+                    toggle.classList.add('bg-outline');
+                    dot.style.right = 'auto';
+                    dot.style.left = '4px';
+                }
+            });
+        });
+    </script>
+
+
+
+
+</body></html>
