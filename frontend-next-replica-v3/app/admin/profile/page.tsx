@@ -105,7 +105,7 @@ export default function ProfilePage() {
 
   const handleLogout = () => {
     if (confirm('Are you sure you want to log out?')) {
-      router.push('/');
+      router.push('/logout');
     }
   };
 

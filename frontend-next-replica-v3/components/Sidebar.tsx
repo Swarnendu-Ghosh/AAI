@@ -37,15 +37,15 @@ export default function Sidebar() {
   ];
 
   return (
-    <aside className="h-screen w-[240px] fixed left-0 top-0 bg-surface dark:bg-on-background border-r border-outline-variant dark:border-outline z-50 flex flex-col p-stack-md transition-all duration-300">
+    <aside className="h-screen w-[240px] fixed left-0 top-0 bg-white border-r border-[#c2c6d7] z-50 flex flex-col p-4 transition-all duration-300">
       {/* Brand Logo */}
       <div className="flex items-center gap-3 px-2 py-4 mb-8">
-        <span className="material-symbols-outlined text-primary text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>
+        <span className="material-symbols-outlined text-[#004cb5] text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>
           account_balance
         </span>
         <div className="flex flex-col">
-          <span className="text-title-lg font-headline-md font-bold text-primary leading-tight">AAI SMART</span>
-          <span className="text-[10px] font-label-md text-on-surface-variant tracking-widest uppercase">
+          <span className="text-[18px] leading-[24px] font-bold text-[#004cb5] leading-tight">AAI SMART</span>
+          <span className="text-[10px] font-medium tracking-widest uppercase text-[#424654]">
             Washroom Admin
           </span>
         </div>
@@ -54,9 +54,9 @@ export default function Sidebar() {
       {/* Profile Section */}
       <Link
         href="/admin/profile"
-        className="bg-surface-container-low dark:bg-surface-container-highest rounded-xl p-3 mb-6 flex items-center gap-3 border border-outline-variant/30 hover:bg-surface-container-high dark:hover:bg-surface-container-highest/80 transition-colors group cursor-pointer"
+        className="bg-[#eff4ff] rounded-xl p-3 mb-6 flex items-center gap-3 border border-[#c2c6d7]/30 hover:bg-[#dce9ff] transition-colors group cursor-pointer text-[#0b1c30]"
       >
-        <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold overflow-hidden">
+        <div className="w-10 h-10 rounded-full bg-[#004cb5]/10 flex items-center justify-center text-[#004cb5] font-bold overflow-hidden">
           <img
             alt="Admin Avatar"
             className="w-full h-full object-cover"
@@ -64,9 +64,9 @@ export default function Sidebar() {
           />
         </div>
         <div className="overflow-hidden flex-1">
-          <p className="text-body-sm font-bold truncate group-hover:text-primary transition-colors">{userName}</p>
-          <p className="text-[11px] text-on-surface-variant flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-secondary inline-block"></span> Active
+          <p className="text-[14px] leading-[20px] font-bold truncate group-hover:text-[#004cb5] transition-colors text-[#0b1c30]">{userName}</p>
+          <p className="text-[11px] text-[#424654] flex items-center gap-1">
+            <span className="w-2 h-2 rounded-full bg-[#006e2e] inline-block"></span> Active
           </p>
         </div>
       </Link>
@@ -81,8 +81,8 @@ export default function Sidebar() {
               href={item.href}
               className={`flex items-center gap-3 px-3 py-3 rounded-lg transition-all duration-200 group ${
                 isActive
-                  ? 'bg-secondary-container dark:bg-secondary-fixed-dim text-on-secondary-container dark:text-on-secondary-fixed font-bold'
-                  : 'text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-surface-container-high'
+                  ? 'bg-[#87fb9c] text-[#007432] font-bold'
+                  : 'text-[#424654] hover:bg-[#eff4ff] hover:text-[#004cb5]'
               }`}
             >
               <span
@@ -91,20 +91,20 @@ export default function Sidebar() {
               >
                 {item.icon}
               </span>
-              <span className="text-body-md">{item.name}</span>
+              <span className="text-[16px] leading-[24px] font-normal">{item.name}</span>
             </Link>
           );
         })}
       </nav>
 
       {/* Logout */}
-      <div className="mt-auto pt-4 border-t border-outline-variant">
+      <div className="mt-auto pt-4 border-t border-[#c2c6d7]">
         <Link
-          href="/"
-          className="flex items-center gap-3 px-3 py-3 text-error hover:bg-error-container rounded-lg transition-colors"
+          href="/logout"
+          className="flex items-center gap-3 px-3 py-3 text-[#ba1a1a] hover:bg-[#ffdad6] rounded-lg transition-colors"
         >
           <span className="material-symbols-outlined">logout</span>
-          <span className="text-body-md">Logout</span>
+          <span className="text-[16px] leading-[24px] font-normal">Logout</span>
         </Link>
       </div>
     </aside>

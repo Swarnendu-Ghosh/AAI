@@ -85,7 +85,7 @@ export default function UserProfileDrawer({ isOpen, onClose }: UserProfileDrawer
   const handleLogout = () => {
     if (confirm('Are you sure you want to log out?')) {
       onClose();
-      router.push('/');
+      router.push('/logout');
     }
   };
 
