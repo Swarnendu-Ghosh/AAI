@@ -63,6 +63,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     // Delete cookies
     document.cookie = 'auth_token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC; SameSite=Strict';
     document.cookie = 'auth_role=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC; SameSite=Strict';
+    document.cookie = 'aai_session=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC; SameSite=Strict';
     set({
       user: null,
       token: null,

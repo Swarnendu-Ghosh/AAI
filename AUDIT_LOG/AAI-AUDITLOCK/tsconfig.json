@@ -19,7 +19,8 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@shared-auth/*": ["./src/shared-auth/*"]
     }
   },
   "include": [
